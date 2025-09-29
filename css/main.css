@@ -1,0 +1,158 @@
+:root {
+  /* Bright (default) theme */
+  --bg: #f7f9fc;
+  --bg-gradient: linear-gradient(180deg, #ffffff, #f7f9fc 40%, #f1f5fb);
+  --card: #ffffff;
+  --muted: #5b6475;
+  --text: #0b0d12;
+  --brand-green: #22c55e;
+  --brand-blue: #2563eb;
+  --brand-red: #ef4444;
+  --accent: var(--brand-blue);
+  --radius: 16px;
+  --border: rgba(2, 6, 23, 0.08);
+  --logo-h: 40px; /* header logo height; preserves aspect ratio */
+}
+
+* { box-sizing: border-box; }
+html, body { min-height: 100%; }
+
+/* BACKGROUND lives on <html> so it stays consistent on scroll */
+html {
+  background-color: var(--bg);
+  background-image: var(--bg-gradient);
+  background-attachment: fixed; /* keeps gradient stable on scroll */
+  background-repeat: no-repeat;
+  background-size: cover; /* fill viewport smoothly */
+}
+
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+  color: var(--text);
+  background: transparent; /* let html background show through */
+  line-height: 1.6;
+}
+
+.container { width: min(1100px, 92%); margin: 0 auto; }
+.page { padding: 84px 0 80px; }
+
+/* Header */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  backdrop-filter: saturate(160%) blur(10px);
+  background: rgba(255,255,255,0.7);
+  border-bottom: 1px solid var(--border);
+}
+.header-inner { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
+.brand { display: inline-flex; align-items: center; text-decoration: none; }
+.logo { display: block; }
+.brand-logo { height: var(--logo-h); width: auto; aspect-ratio: auto; }
+.no-fouc { visibility: hidden; }
+
+.header-controls { display: flex; align-items: center; gap: 10px; }
+
+.site-nav ul { display: flex; gap: 6px; list-style: none; padding: 0; margin: 0; }
+.nav-link {
+  --pad: 10px 14px;
+  display: inline-block;
+  padding: var(--pad);
+  border-radius: 12px;
+  color: var(--text);
+  text-decoration: none;
+  transform-origin: center;
+  transition: transform 160ms ease, background 160ms ease, color 160ms ease, box-shadow 160ms ease;
+}
+.nav-link:hover {
+  transform: translateY(-1px) scale(1.04);
+  background: linear-gradient(135deg, rgba(34,197,94,0.14), rgba(37,99,235,0.14));
+  box-shadow: 0 6px 18px rgba(37,99,235,0.12);
+}
+.nav-link.active {
+  background: linear-gradient(135deg, rgba(37,99,235,0.22), rgba(239,68,68,0.18));
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+
+/* Eco toggle button */
+.eco-toggle {
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  color: var(--text);
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 120ms ease, background 120ms ease, border-color 120ms ease, box-shadow 120ms ease;
+}
+.eco-toggle:hover { transform: translateY(-1px); background: #f3f6fb; box-shadow: 0 6px 18px rgba(2,6,23,0.08); }
+.eco-toggle[aria-pressed="true"] { background: linear-gradient(135deg, rgba(34,197,94,0.2), rgba(37,99,235,0.16)); }
+
+/* Buttons */
+.btn { display: inline-block; border: 0; cursor: pointer; text-decoration: none; padding: 12px 16px; border-radius: 14px; font-weight: 600; }
+.btn-primary { color: #ffffff; background: linear-gradient(135deg, var(--brand-green), var(--brand-blue)); }
+.btn-primary:hover { transform: translateY(-1px); filter: brightness(1.03); }
+
+/* Tile System */
+.tiles { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
+.tile {
+  grid-column: span 6;
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 22px;
+  border: 1px solid var(--border);
+  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+}
+.tile:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(2,6,23,0.08); border-color: rgba(2,6,23,0.12); }
+.tile h3 { margin-top: 0; }
+.tile p { color: var(--muted); }
+
+/* Hero Tile spans */
+.tile-hero { grid-column: span 12; background: radial-gradient(1000px 500px at 10% -10%, rgba(34,197,94,0.08), transparent 60%), radial-gradient(900px 600px at 90% -20%, rgba(37,99,235,0.07), transparent 60%), var(--card); }
+.tile-hero .tile-body { max-width: 760px; }
+.tile-accent { background: linear-gradient(135deg, rgba(37,99,235,0.10), rgba(34,197,94,0.08)); }
+
+/* Utility */
+.tick-list { padding-left: 18px; margin: 0; }
+.tick-list li { margin: 6px 0; }
+.inline-links { display: flex; gap: 12px; list-style: none; padding: 0; margin: 0; }
+.inline-links a { color: var(--text); text-decoration: none; }
+.inline-links a:hover { color: #111827; text-decoration: underline; }
+.muted { color: var(--muted); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+
+/* Footer */
+.site-footer { border-top: 1px solid var(--border); }
+.footer-inner { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; }
+.footer-nav ul { display: flex; gap: 10px; list-style: none; margin: 0; padding: 0; }
+.footer-nav a { color: var(--muted); text-decoration: none; }
+.footer-nav a:hover { color: var(--text); }
+
+/* ========================= */
+/* ECO MODE (variables + hard background override) */
+/* ========================= */
+.eco {
+  --bg: #0f1115;
+  --card: #12151c;
+  --muted: #8b93a7;
+  --text: #e8ecf1;
+}
+/* Force a solid dark background in Eco on both html & body */
+.eco html { background: var(--bg) !important; background-image: none !important; background-attachment: scroll !important; }
+.eco body { background: var(--bg) !important; color: var(--text) !important; }
+
+.eco .site-header { backdrop-filter: none; background: var(--bg); border-bottom-color: rgba(255,255,255,0.06); }
+.eco .tile, .eco .tile-accent { box-shadow: none !important; background: var(--card); border-color: rgba(255,255,255,0.08); }
+.eco .tile-hero { background: var(--card); }
+.eco .btn-primary { background: #8b93a7; color: #0b0d12; }
+.eco .nav-link:hover { transform: none; background: rgba(255,255,255,0.06); box-shadow: none; }
+.eco .nav-link::after { content: none !important; }
+.eco * { transition: none !important; animation: none !important; }
+.eco img:not(.brand-logo) { filter: grayscale(100%) brightness(0.95); }
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+}
+
+/* Responsive */
+@media (max-width: 1000px) { .tile { grid-column: span 12; } }

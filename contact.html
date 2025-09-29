@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Albero — Contact</title>
+  <meta name="description" content="Get in touch with Albero." />
+  <link rel="icon" href="assets/favicon.png" type="image/png" sizes="32x32">
+  <!-- Apply Eco class ASAP to avoid flicker -->
+  <script>try{if(localStorage.getItem('albero:ecoMode')==='on'){document.documentElement.classList.add('eco')}}catch(e){}</script>
+  <link rel="preload" href="assets/logo.png" as="image">
+  <link rel="preload" href="assets/logo_eco.png" as="image">
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/contact.css" />
+</head>
+<body>
+  <!-- Header / Nav -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="home" aria-label="Albero home">
+        <img src="assets/logo.png" data-logo="assets/logo.png" data-logo-eco="assets/logo_eco.png" alt="Albero" class="logo brand-logo no-fouc" />
+      </a>
+      <div class="header-controls">
+        <nav aria-label="Primary" class="site-nav">
+          <ul>
+            <li><a class="nav-link" href="home">Home</a></li>
+            <li><a class="nav-link active" href="contact" aria-current="page">Contact</a></li>
+          </ul>
+        </nav>
+        <button id="ecoToggle" class="eco-toggle" aria-pressed="false" title="Toggle Eco Mode">Eco: Off</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="container page">
+    <section class="tiles tiles-contact" aria-labelledby="contact-heading">
+      <h1 id="contact-heading" class="sr-only">Contact Albero</h1>
+
+      <article class="tile">
+        <h3>Call</h3>
+        <p><a class="link-chip" href="tel:+971555376806">+971 55 537 6806</a></p>
+        <p class="muted">Mon–Sat, 9:00–18:00 (Gulf Standard Time)</p>
+      </article>
+
+      <article class="tile">
+        <h3>Email</h3>
+        <p><a class="link-chip" href="mailto:info@alberoconsultancy.com">info@alberoconsultancy.com</a></p>
+        <p class="muted">We aim to reply within one business day.</p>
+      </article>
+
+      <article class="tile">
+        <h3>WhatsApp</h3>
+        <p><a class="link-chip" href="https://wa.me/971555376806" target="_blank" rel="noopener">Chat on WhatsApp</a></p>
+        <p class="muted">Quick questions, meeting links, and updates.</p>
+      </article>
+
+      <article class="tile">
+        <h3>Office — Sharjah</h3>
+        <address>
+          SRTIP, Block B/ B51/051 Sharjah
+        </address>
+        <p><a class="link-chip" href="https://maps.app.goo.gl/oqKeGGFRvKuiDHdM8" target="_blank" rel="noopener">Open in Maps</a></p>
+      </article>
+
+      <article class="tile">
+        <h3>Social</h3>
+        <ul class="inline-links">
+          <li><a href="#" aria-label="Albero on LinkedIn">LinkedIn</a></li>
+          <li><a href="#" aria-label="Albero on X">X</a></li>
+          <li><a href="#" aria-label="Albero on Instagram">Instagram</a></li>
+        </ul>
+      </article>
+
+      <article class="tile tile-accent">
+        <h3>Project briefs</h3>
+        <p>Prefer sending a one‑pager? Email us your brief and we’ll take it from there.</p>
+        <a class="btn btn-primary" href="mailto:info@alberoconsultancy.com?subject=Project%20Brief%20—%20Albero">Send a brief</a>
+      </article>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Albero. All rights reserved.</p>
+      <nav aria-label="Footer" class="footer-nav">
+        <ul>
+          <li><a href="home">Home</a></li>
+          <li><a href="contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="scripts/main.js" defer></script>
+</body>
+</html>
