@@ -11,7 +11,7 @@
   --accent: var(--brand-blue);
   --radius: 16px;
   --border: rgba(2, 6, 23, 0.08);
-  --logo-h: 40px; /* header logo height; preserves aspect ratio */
+  --logo-h: 80px; /* header logo height; preserves aspect ratio */
 }
 
 * { box-sizing: border-box; }
