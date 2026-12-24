@@ -84,7 +84,18 @@ const S = {
     "https://tax.gov.ae/DataFolder/Files/Guides/CT/Small%20Business%20Relief%20Guide%20-%20EN%20-%2027%2008%202023.pdf",
     "Federal Tax Authority guide",
   ),
-  vat: a("https://tax.gov.ae/en/taxes/Vat/vat.topics/registration.for.vat.aspx", "Federal Tax Authority"),
+  sbr29: a(
+    "https://mof.gov.ae/en/news/ministry-of-finance-announces-extension-of-small-business-relief-for-corporate-tax-purposes-until-31-december-2029/",
+    "Ministry of Finance",
+  ),
+  vat: a(
+    "https://tax.gov.ae/en/taxes/Vat/vat.topics/registration.for.vat.aspx",
+    "Federal Tax Authority on VAT registration",
+  ),
+  vatfile: a(
+    "https://tax.gov.ae/en/taxes/Vat/vat.topics/filing.vat.returns.and.making.payments.aspx",
+    "Federal Tax Authority on VAT returns",
+  ),
   ifrs2: a(
     "https://www.ifrs.org/issued-standards/ifrs-sustainability-standards-navigator/ifrs-s2-climate-related-disclosures/",
     "IFRS S2 at the IFRS Foundation",
@@ -427,7 +438,7 @@ const MONTHS = [
 const Y0 = +STAMP.slice(0, 4);
 const checker = `<div class="check"><div class="pick"><label for="fym">My financial year ends at the end of<select id="fym">${MONTHS.map((m, i) => `<option value="${i}"${i == 11 ? " selected" : ""}>${m}</option>`).join("")}</select></label>
 <label for="fyy">Year<select id="fyy">${[Y0 - 1, Y0, Y0 + 1].map((y) => `<option${y == Y0 ? " selected" : ""}>${y}</option>`).join("")}</select></label></div>
-<p>Corporate tax return and payment due by</p><div class="due" id="due" aria-live="polite">30 September ${Y0 + 1}</div><p id="per" class="src">For a tax period that ends on 31 December ${Y0}.</p></div>`;
+<p>Corporate tax return and payment due by</p><div class="due" id="due" aria-live="polite">30 September ${Y0 + 1}</div><p id="per" class="src">For a tax period that ends on 31 December ${Y0}.</p><p class="src">EmaraTax, the Federal Tax Authority’s portal, shows the exact due date for your return.</p></div>`;
 const ESG = inOrder([
   [
     "esg-reporting",
@@ -519,10 +530,11 @@ ${LEAD.map((s, i) => `<a class="tag ${i == 2 ? "r " : ""}t${i + 1}" href="${u(s[
 <section class="band tint" id="dates"><div class="wrap"><div class="head"><h2>UAE dates worth knowing</h2><p class="lead">Checked against official sources on ${CHECKED}. General information, not advice.</p></div>
 <ol class="when">
 <li data-on="2025-05-30" data-done="In force"><b>30 May 2025</b><p>The UAE climate law took effect. It covers emission sources across the country, free zones included.</p>${S.law}</li>
-<li data-on="2026-12-31"><b>31 Dec 2026</b><p>Small Business Relief applies only to tax periods ending on or before this date.</p>${S.sbr}</li>
+
 <li data-on="2027-01-01" data-done="In force"><b>1 Jan 2027</b><p>Start date for e-invoicing for businesses in scope with revenue of AED 50 million or more.</p>${S.einv}</li>
 <li data-on="2027-07-01" data-done="In force"><b>1 Jul 2027</b><p>Start date for e-invoicing for businesses in scope with revenue below AED 50 million.</p>${S.einv}</li>
 <li data-on="2027-09-30"><b>30 Sep 2027</b><p>Due date for the corporate tax return and payment for a 2026 calendar year.</p>${S.file}</li>
+<li data-on="2029-12-31"><b>31 Dec 2029</b><p>Small Business Relief applies only to tax periods ending on or before this date.</p>${S.sbr29}</li>
 <li><b>2050</b><p>The UAE’s target year for net zero emissions.</p>${S.nz}</li>
 </ol></div></section>
 <section class="band"><div class="wrap split" style="align-items:start"><div><h2>Questions businesses ask</h2><p class="lead">Short answers, each with its source.</p></div><div style="gap:0">${faq(
@@ -697,12 +709,12 @@ ${LEAD.map((s, i) => `<a class="tag ${i == 2 ? "r " : ""}t${i + 1}" href="${u(s[
     lead: leadOf("tax-advisory"),
     answer:
       "The UAE taxes business income above AED 375,000 at 9%, and income up to that amount at 0%. The return and payment are due within nine months of the end of the tax period.",
-    sources: [S.ct, S.file, S.sbr, S.vat],
+    sources: [S.ct, S.file, S.sbr, S.sbr29, S.vat, S.vatfile],
     body: `
 <p class="note">The rules on this page are the UAE’s. ${GCC.slice(0, -1).join(", ")} and ${GCC[4]} each set their own.</p>
 <h2>Find your UAE filing date</h2>${checker}
-<h2>UAE corporate tax</h2><p>Small Business Relief lets an eligible UAE resident business be treated as having no taxable income, if its revenue was AED 3 million or less in this and every earlier tax period. It is available for tax periods that end on or before 31 December 2026.</p><p>The relief is not automatic. It is chosen inside the return, so the business must still file.</p>
-<h2>UAE VAT</h2><ul><li>Registration is mandatory for UAE residents once taxable supplies and imports pass AED 375,000 over 12 months, or are expected to within 30 days.</li><li>Voluntary registration starts at AED 187,500.</li><li>Returns and payment are due by the 28th day after the tax period ends.</li></ul>`,
+<h2>UAE corporate tax</h2><p>Small Business Relief lets an eligible UAE resident business be treated as having no taxable income, if its revenue was AED 3 million or less in this and every earlier tax period. It is available for tax periods that end on or before 31 December 2029, after the Ministry of Finance extended it in 2026.</p><p>The relief is not automatic. It is chosen inside the return, so the business must still file.</p>
+<h2>UAE VAT</h2><ul><li>Registration is mandatory for UAE residents once taxable supplies and imports pass AED 375,000 over 12 months, or are expected to within 30 days.</li><li>Voluntary registration starts at AED 187,500.</li><li>Returns and payment are due within 28 days of the end of the tax period.</li></ul>`,
   },
   {
     slug: "accounting-compliance",
