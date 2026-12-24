@@ -951,7 +951,7 @@ const BOTS = [
   "PerplexityBot",
   "Perplexity-User",
 ];
-const rules = "Allow: /\nDisallow: /tools/\n";
+const rules = "Allow: /\n";
 write(
   "robots.txt",
   `User-agent: *\n${rules}\n${BOTS.map((b) => `User-agent: ${b}`).join("\n")}\n${rules}\nSitemap: ${BASE}/sitemap.xml\n`,

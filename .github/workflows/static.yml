@@ -37,7 +37,7 @@ jobs:
       - name: Collect the site's files
         run: |
           mkdir _site
-          rsync -a --exclude='.git*' --exclude='_site' --exclude='tools' --exclude='README.md' ./ _site/
+          tar --exclude=./.git --exclude=./.github --exclude=./.gitignore --exclude=./tools --exclude=./README.md --exclude=./_site -cf - . | tar -xf - -C _site
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
