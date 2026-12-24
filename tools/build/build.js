@@ -282,6 +282,8 @@ const SVC = [
     "Transforming challenges into opportunities with strategies tailored to your vision and long-term growth.",
   ],
 ];
+// A service's one-line introduction, found by its address. The lists are sorted, so a position in one says nothing.
+const leadOf = (slug) => [...ESG, ...SVC].find((x) => x[0] == slug)[2];
 const SERVICES = require("./services.js")({ S, steps, faq, scopes });
 const REP = inOrder(SERVICES.REP),
   COM = inOrder(SERVICES.COM),
@@ -382,7 +384,7 @@ ${LEAD.map((s, i) => `<a class="tag ${i == 2 ? "r " : ""}t${i + 1}" href="${u(s[
     title: "ESG Reporting in the UAE &amp; GCC: Abu Dhabi, Dubai, Sharjah | Albero",
     desc: "ESG reporting across the UAE and GCC, including Abu Dhabi, Dubai and Sharjah: what an ESG report covers, the GRI and IFRS standards, and the UAE climate law.",
     h1: "ESG reporting across the UAE and GCC",
-    lead: ESG[0][2],
+    lead: leadOf("esg-reporting"),
     answer:
       "An ESG report sets out how a company performs on environmental, social and governance matters. Two widely used sets of standards are the GRI Standards and the IFRS Sustainability Disclosure Standards, IFRS S1 and S2.",
     sources: [S.gri, S.ifrs, S.ghg, S.law, S.sfwg],
@@ -432,7 +434,7 @@ ${LEAD.map((s, i) => `<a class="tag ${i == 2 ? "r " : ""}t${i + 1}" href="${u(s[
     title: "Net Zero &amp; ESG Planning in the UAE &amp; GCC: Abu Dhabi, Dubai, Sharjah | Albero",
     desc: "ESG and net zero planning across the UAE and GCC, including Abu Dhabi, Dubai and Sharjah: what net zero means, the three emission scopes and what a plan contains.",
     h1: "Net zero and ESG planning across the UAE and GCC",
-    lead: ESG[1][2],
+    lead: leadOf("net-zero-planning"),
     answer:
       "Net zero means cutting greenhouse gas emissions as far as possible and balancing what remains with removals. The UAE has set 2050 as its national target year.",
     sources: [S.ipcc, S.ghg, S.nz, S.law],
@@ -476,7 +478,7 @@ ${LEAD.map((s, i) => `<a class="tag ${i == 2 ? "r " : ""}t${i + 1}" href="${u(s[
     title: "Sustainable Finance Advisory in the UAE &amp; GCC: Abu Dhabi, Dubai, Sharjah | Albero",
     desc: "Sustainable finance across the UAE and GCC, including Abu Dhabi, Dubai and Sharjah: green bonds and loans, sustainability-linked finance and what lenders look for.",
     h1: "Sustainable finance across the UAE and GCC",
-    lead: ESG[2][2],
+    lead: leadOf("sustainable-finance"),
     answer:
       "Sustainable finance is funding that takes environmental and social outcomes into account. It comes in two main forms: money raised for specific green projects, and loans or bonds whose terms depend on the borrower’s sustainability results.",
     sources: [S.gbp, S.sll, S.sfwg, S.wam],
@@ -504,7 +506,7 @@ ${LEAD.map((s, i) => `<a class="tag ${i == 2 ? "r " : ""}t${i + 1}" href="${u(s[
     title: "Tax Advisory in the UAE &amp; GCC: Abu Dhabi, Dubai, Sharjah | Albero",
     desc: "Tax advisory across the UAE and GCC, including Abu Dhabi, Dubai and Sharjah, with a plain guide to UAE corporate tax and VAT: rates, thresholds, deadlines and sources.",
     h1: "Tax advisory across the UAE and GCC",
-    lead: SVC[0][2],
+    lead: leadOf("tax-advisory"),
     answer:
       "The UAE taxes business income above AED 375,000 at 9%, and income up to that amount at 0%. The return and payment are due within nine months of the end of the tax period.",
     sources: [S.ct, S.file, S.sbr, S.vat],
@@ -521,7 +523,7 @@ ${LEAD.map((s, i) => `<a class="tag ${i == 2 ? "r " : ""}t${i + 1}" href="${u(s[
     title: "Accounting &amp; Compliance in the UAE &amp; GCC: Abu Dhabi, Dubai, Sharjah | Albero",
     desc: "Accounting and compliance across the UAE and GCC, including Abu Dhabi, Dubai and Sharjah, with the UAE e-invoicing dates for 2026 and 2027 and their official source.",
     h1: "Accounting and compliance across the UAE and GCC",
-    lead: SVC[1][2],
+    lead: leadOf("accounting-compliance"),
     answer:
       "The UAE’s e-invoicing system starts in 2027. Businesses in scope with revenue of AED 50 million or more begin on 1 January 2027, and the rest on 1 July 2027.",
     sources: [S.einv],
@@ -546,7 +548,7 @@ ${LEAD.map((s, i) => `<a class="tag ${i == 2 ? "r " : ""}t${i + 1}" href="${u(s[
     title: "Business Advisory in the UAE &amp; GCC: Abu Dhabi, Dubai, Sharjah | Albero",
     desc: "Business advisory across the UAE and GCC, including Abu Dhabi, Dubai and Sharjah: what advisory work covers and the questions to settle before you start.",
     h1: "Business advisory across the UAE and GCC",
-    lead: SVC[2][2],
+    lead: leadOf("business-advisory"),
     answer:
       "Business advisory is outside advice on the decisions that shape a company, such as planning, funding and growth.",
     sources: [],
