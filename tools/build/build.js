@@ -117,7 +117,7 @@ const ORDER = [
   "contact",
 ];
 const inOrder = (list) => [...list].sort((a, b) => ORDER.indexOf(a[0]) - ORDER.indexOf(b[0]));
-// The header shows Home and the three lead services. "All services" opens a panel that lists every service by group.
+// The header shows Home and the three lead services. "What we do" opens a panel that lists every service by group.
 const NAV = inOrder([
   ["home", "Home"],
   ["net-zero-planning", "Net zero planning"],
@@ -129,17 +129,36 @@ const LEAD = inOrder([
   ["esg-reporting", "ESG reporting"],
   ["sustainable-finance", "Sustainable finance"],
 ]);
+// The four groups of services, named for what each one helps a business do.
 const groups = () => [
-  ["ESG", LEAD],
-  ["Reporting", REP],
-  ["Communications", COM],
-  ["Tax and advisory", SVC],
+  ["Plan, report &amp; finance", LEAD],
+  ["Measure &amp; disclose", REP],
+  ["Engage &amp; communicate", COM],
+  ["Comply &amp; grow", SVC],
 ];
-const cols = (p) =>
+// A few words under each service in the "What we do" panel. The last three shorten Albero's own sentences.
+const HOOK = {
+  "net-zero-planning": "Targets, and a route to reach them",
+  "esg-reporting": "Your performance, clearly told",
+  "sustainable-finance": "Funding linked to greener outcomes",
+  "materiality-assessments": "Find what matters most",
+  "carbon-footprint-reports": "Know your emissions",
+  "climate-risk-disclosure": "Climate risk in financial terms",
+  "assurance-readiness": "Figures ready to be checked",
+  "esg-ratings-questionnaires": "CDP, EcoVadis and customer requests",
+  "stakeholder-engagement": "Hear what people expect",
+  "green-claims-review": "Claims you can stand behind",
+  "sustainability-communications": "Results, shared clearly",
+  "tax-advisory": "Complex tax rules, simplified",
+  "accounting-compliance": "Transparent, timely reporting",
+  "business-advisory": "Challenges into opportunities",
+};
+// The lists of services by group. With "rich", each service also gets its few words.
+const cols = (p, rich) =>
   groups()
     .map(
       ([t, l]) =>
-        `<div><b>${t}</b>${l.map((s) => `<a href="${u(s[0])}"${p && p.slug == s[0] ? ' aria-current="page"' : ""}>${s[1]}</a>`).join("")}</div>`,
+        `<div><b>${t}</b>${l.map((s) => `<a href="${u(s[0])}"${p && p.slug == s[0] ? ' aria-current="page"' : ""}>${s[1]}${rich ? `<small>${HOOK[s[0]]}</small>` : ""}</a>`).join("")}</div>`,
     )
     .join("");
 const head = (p) => `<!DOCTYPE html>
@@ -172,8 +191,8 @@ ${p.path ? `<meta property="og:url" content="${BASE + p.path}">\n` : ""}<meta pr
 <header class="top"><div class="wrap">
 <a class="brand" href="/"><img class="light" src="/assets/logo.png" width="775" height="440" alt="Albero Consultancy, home"><img class="dark" src="/assets/logo_eco.png" width="775" height="440" alt="Albero Consultancy, home"></a>
 <button class="burger" id="burger" aria-expanded="false" aria-controls="nav">Menu</button>
-<nav id="nav" aria-label="Main">${NAV.map((n) => `<a href="${u(n[0])}"${n[0] == "home" ? ' class="home"' : ""}${p.slug == n[0] ? ' aria-current="page"' : ""}>${n[1]}</a>`).join("")}<button class="more" id="more" aria-expanded="false" aria-controls="mega">All services</button>
-<div class="mega" id="mega">${cols(p)}</div><a class="btn" href="/contact">Contact</a></nav>
+<nav id="nav" aria-label="Main">${NAV.map((n) => `<a href="${u(n[0])}"${n[0] == "home" ? ' class="home"' : ""}${p.slug == n[0] ? ' aria-current="page"' : ""}>${n[1]}</a>`).join("")}<button class="more" id="more" aria-expanded="false" aria-controls="mega">What we do</button>
+<div class="mega" id="mega">${cols(p, true)}</div><a class="btn" href="/contact">Talk to us</a></nav>
 <button class="eco-toggle" id="eco" aria-pressed="false">Eco: Off</button>
 </div></header>
 <main id="main">`;
@@ -301,7 +320,7 @@ ${LEAD.map((s, i) => `<a class="tag ${i == 2 ? "r " : ""}t${i + 1}" href="${u(s[
 <section class="band" id="esg"><div class="wrap"><div class="head"><h2>Net zero planning, ESG reporting and sustainable finance</h2><p class="lead">Driving sustainable practices and responsible growth to align your business with global ESG standards.</p></div>
 <div class="trio">${ESG.map((s) => `<a class="panel ${s[4]}" href="${u(s[0])}">${art[s[3]]}<h3>${s[1]}</h3><p>${s[2]}</p><span>Read more</span></a>`).join("")}</div></div></section>
 <section class="band tint" id="more-esg"><div class="wrap"><div class="head"><h2>Reporting and communications services</h2><p class="lead">The work that goes into an ESG report, and the work of telling people about it.</p></div>
-<div class="branches">${branch("Reporting", "In the order the work happens: deciding what matters, measuring it, then getting it checked and rated.", REP)}${branch("Communications", "Listening first, then saying it clearly, and only what can be backed up.", COM)}</div></div></section>
+<div class="branches">${branch("Measure &amp; disclose", "In the order the work happens: deciding what matters, measuring it, then getting it checked and rated.", REP)}${branch("Engage &amp; communicate", "Listening first, then saying it clearly, and only what can be backed up.", COM)}</div></div></section>
 <section class="band deep"><div class="wrap">${scopes("<h2>A carbon footprint is counted in three scopes</h2><p>Most ESG reports and net zero plans start by measuring emissions. The Greenhouse Gas Protocol sorts them into three groups.</p>")}</div></section>
 <section class="band" id="services"><div class="wrap"><div class="head"><h2>Tax, accounting and business advisory</h2></div>
 <div class="svc">${SVC.map((s) => `<a href="${u(s[0])}"><h3>${s[1]}</h3><p>${s[2]}</p><span>Read more</span></a>`).join("")}</div></div></section>
@@ -671,7 +690,7 @@ write(
   (
     head(lost) +
     `<section class="inner"><div class="wrap"><div class="copy"><h1>Page not found</h1><p>This address does not lead anywhere. The page may have moved.</p><div class="acts"><a class="btn" href="/">Go to the homepage</a><a class="btn alt" href="/contact">Contact</a></div></div><div class="plate p-sky">${art.compass}</div></div></section>
-<div class="band"><div class="wrap"><div class="head"><h2>All services</h2></div><div class="dir">${cols()}</div></div></div>` +
+<div class="band"><div class="wrap"><div class="head"><h2>What we do</h2></div><div class="dir">${cols(null, true)}</div></div></div>` +
     foot(lost)
   ).replace("<!--ld-->\n", ""),
 );
