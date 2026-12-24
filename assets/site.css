@@ -979,6 +979,24 @@ footer a:hover {
 .inner .copy p {
   max-width: 44ch;
 }
+/* the line that says where Albero works: a small pin and one sentence */
+.copy p.where {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin: 0;
+  max-width: none;
+  font-size: 0.94rem;
+  font-weight: 500;
+  color: var(--soft);
+}
+.where svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 0.22em;
+  color: var(--teal);
+}
 .bread {
   font-size: 15.5px;
   color: var(--soft);
