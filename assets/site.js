@@ -20,7 +20,7 @@
     nav = document.getElementById("nav");
   if (burger)
     burger.addEventListener("click", () => burger.setAttribute("aria-expanded", nav.classList.toggle("open")));
-  // "All services" panel: opens on a click, closes on a click elsewhere or the Escape key.
+  // "What we do" panel: opens on a click, closes on a click elsewhere or the Escape key.
   const more = document.getElementById("more"),
     mega = document.getElementById("mega");
   if (more) {
