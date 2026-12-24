@@ -22,6 +22,18 @@ const GCC = ["Bahrain", "Kuwait", "Oman", "Qatar", "Saudi Arabia"];
 // the line under the buttons at the top of each page: a small pin and one sentence
 const WHERE =
   '<p class="where"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 22s7-7.2 7-12.2A7 7 0 0 0 5 9.8C5 14.8 12 22 12 22Z" fill="currentColor"/><circle cx="12" cy="9.6" r="2.6" fill="#fff"/></svg><span>Serving Abu Dhabi, Dubai, Sharjah, the other emirates and the wider GCC.</span></p>';
+// text as a reader sees it: no tags, "&" written plainly
+const plain = (h) =>
+  h
+    .replace(/<[^>]+>/g, "")
+    .replace(/&amp;/g, "&")
+    .replace(/\s+/g, " ")
+    .trim();
+// A service page's title. Google shows about 60 characters, so the firm's full name is used only when it fits.
+const titleOf = (name) => {
+  const t = `${name} in the UAE &amp; GCC | Albero Consultancy`;
+  return plain(t).length <= 60 ? t : `${name} in the UAE &amp; GCC | Albero`;
+};
 // the address of a page: the homepage is "/", every other page is its slug with no ".html"
 const u = (slug) => (slug == "home" ? "/" : "/" + slug);
 const a = (url, t) => `<a href="${url}" target="_blank" rel="noopener">${t}</a>`;
@@ -39,11 +51,9 @@ const S = {
     "https://www.icmagroup.org/assets/documents/Sustainable-finance/2025-updates/Green-Bond-Principles-GBP-June-2025.pdf",
     "ICMA Green Bond Principles",
   ),
-  sll: a(
-    "https://www.icmagroup.org/assets/documents/Regulatory/Green-Bonds/LMASustainabilityLinkedLoanPrinciples-270919.pdf",
-    "Sustainability Linked Loan Principles",
-  ),
+  sll: a("https://www.lma.eu.com/sustainable-lending/resources", "Sustainability-Linked Loan Principles (March 2025)"),
   ipcc: a("https://www.ipcc.ch/sr15/chapter/glossary/", "IPCC glossary"),
+  ar6: a("https://www.ipcc.ch/report/ar6/syr/downloads/report/IPCC_AR6_SYR_Annex-I.pdf", "IPCC AR6 glossary"),
   law: a("https://uaelegislation.gov.ae/en/legislations/2558", "UAE Legislation"),
   sfwg: a(
     "https://rulebook.centralbank.ae/en/rulebook/principles-sustainability-related-disclosures",
@@ -71,8 +81,8 @@ const S = {
   ),
   vat: a("https://tax.gov.ae/en/taxes/Vat/vat.topics/registration.for.vat.aspx", "Federal Tax Authority"),
   ifrs2: a(
-    "https://www.ifrs.org/sustainability/knowledge-hub/introduction-to-issb-and-ifrs-sustainability-disclosure-standards/",
-    "IFRS Foundation introduction to IFRS S2",
+    "https://www.ifrs.org/issued-standards/ifrs-sustainability-standards-navigator/ifrs-s2-climate-related-disclosures/",
+    "IFRS S2 at the IFRS Foundation",
   ),
   gri3: a(
     "https://www.globalreporting.org/publications/documents/english/gri-3-material-topics-2021/",
@@ -95,6 +105,11 @@ const S = {
     "UAE Government portal",
   ),
   claw: a("https://uaelegislation.gov.ae/en/legislations/1455", "UAE Legislation"),
+  acct: a(
+    "https://tax.gov.ae/Datafolder/Files/Guides/CT/Accounting%20Standards%20Guide%20-%2006%2011%202023.pdf",
+    "Federal Tax Authority guide to accounting standards",
+  ),
+  rec: a("https://tax.gov.ae/en/media.centre/News/pr.28082025.aspx", "Federal Tax Authority on keeping records"),
   einv: a(
     "https://tax.gov.ae/Datafolder/Files/Pdf/2026/legislation/Ministerial%20Decision%20No.%20244%20of%202025%20on%20The%20Implementation%20of%20the%20Electronic%20Invoicing%20System%20-%20publishing%20-%2007%202026.pdf",
     "Ministerial Decision 244 of 2025",
@@ -193,27 +208,174 @@ ${p.path ? `<meta property="og:url" content="${BASE + p.path}">\n` : ""}<meta pr
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
-<a class="brand" href="/"><img class="light" src="/assets/logo.png" width="775" height="440" alt="Albero Consultancy, home"><img class="dark" src="/assets/logo_eco.png" width="775" height="440" alt="Albero Consultancy, home"></a>
+<a class="brand" href="/"><img class="light" src="/assets/logo-small.png" width="402" height="228" alt="Albero Consultancy, home"><img class="dark" src="/assets/logo_eco-small.png" width="402" height="228" alt="Albero Consultancy, home"></a>
 <button class="burger" id="burger" aria-expanded="false" aria-controls="nav">Menu</button>
 <nav id="nav" aria-label="Main">${NAV.map((n) => `<a href="${u(n[0])}"${n[0] == "home" ? ' class="home"' : ""}${p.slug == n[0] ? ' aria-current="page"' : ""}>${n[1]}</a>`).join("")}<button class="more" id="more" aria-expanded="false" aria-controls="mega">What we do</button>
 <div class="mega" id="mega">${cols(p, true)}</div><a class="btn" href="/contact">Talk to us</a></nav>
-<button class="eco-toggle" id="eco" aria-pressed="false">Eco: Off</button>
+<button class="eco-toggle" id="eco" aria-pressed="false" aria-label="Dark mode" title="Dark mode">${ICON.moon}</button>
 </div></header>
 <main id="main">`;
-const band = `<section class="band contact" id="contact"><div class="wrap split">
-<div><h2>Ready when you are</h2><p>Reach out and we’ll respond within one business day.</p>
-<div class="acts"><a class="btn" href="${WHATSAPP}" target="_blank" rel="noopener">Chat on WhatsApp</a><a class="btn alt" href="mailto:info@alberoconsultancy.com?subject=Project%20Brief%20%E2%80%94%20Albero">Send a brief</a></div></div>
+// What a first message about each service should say. These are prompts for the visitor, not claims about Albero.
+// "about" is the service's name as it reads in the middle of a sentence.
+const ASK = {
+  "net-zero-planning": {
+    about: "net zero planning",
+    tips: [
+      "What prompted it: a customer, a lender, a regulator or your own goal",
+      "Your sector, and how many sites or companies are involved",
+      "Whether emissions have been measured before, and for which year",
+      "Any target or deadline already set",
+    ],
+  },
+  "esg-reporting": {
+    about: "ESG reporting",
+    tips: [
+      "Who the report is for: investors, customers, a regulator or a parent company",
+      "Whether you have reported before, and against which standard",
+      "Your sector, and how many sites or companies are involved",
+      "When the report needs to be published",
+    ],
+  },
+  "sustainable-finance": {
+    about: "sustainable finance",
+    tips: [
+      "The kind of funding in view: a loan, a bond or a facility, and its rough size",
+      "What the money is for, or which sustainability targets you have in mind",
+      "Any conditions a lender or investor has already set",
+      "Your timeline",
+    ],
+  },
+  "materiality-assessments": {
+    about: "a materiality assessment",
+    tips: [
+      "Which report it is for, and the standard that report follows",
+      "Your sector and the countries you operate in",
+      "The stakeholder groups you already speak to",
+      "When the report is due",
+    ],
+  },
+  "carbon-footprint-reports": {
+    about: "a carbon footprint report",
+    tips: [
+      "The year to be covered",
+      "Your sites, vehicles and main sources of energy",
+      "Which scopes are asked for, and by whom",
+      "Whether figures exist for an earlier year",
+    ],
+  },
+  "climate-risk-disclosure": {
+    about: "climate risk disclosure",
+    tips: [
+      "Who is asking: a lender, an investor, a regulator or a parent company",
+      "The standard they named, such as IFRS S2",
+      "Whether a carbon footprint already exists",
+      "The deadline",
+    ],
+  },
+  "assurance-readiness": {
+    about: "assurance readiness",
+    tips: [
+      "Which report or figures will be assured",
+      "Whether an assurer has been chosen, and the level: limited or reasonable",
+      "Where the data is kept today",
+      "The date the assurance work starts",
+    ],
+  },
+  "esg-ratings-questionnaires": {
+    about: "an ESG rating or questionnaire",
+    tips: [
+      "Which rating or questionnaire: CDP, EcoVadis or a customer’s own",
+      "Who asked for it, and the submission deadline",
+      "Your last score, if there was one",
+      "The policies and data you already have",
+    ],
+  },
+  "stakeholder-engagement": {
+    about: "stakeholder engagement",
+    tips: [
+      "Why now: a materiality assessment, a new report or a specific issue",
+      "The groups you want to hear from",
+      "The places and languages involved",
+      "When you need the results",
+    ],
+  },
+  "green-claims-review": {
+    about: "a green claims review",
+    tips: [
+      "The claims or materials to review: packaging, web pages or adverts",
+      "The countries where they will appear",
+      "The evidence you already hold",
+      "The launch date",
+    ],
+  },
+  "sustainability-communications": {
+    about: "sustainability communications",
+    tips: [
+      "What you want to say, and to whom",
+      "The report or data it draws on",
+      "Where it will appear: website, social media, tenders or presentations",
+      "Your timing",
+    ],
+  },
+  "tax-advisory": {
+    about: "tax advisory",
+    tips: [
+      "Your legal form, and whether you are on the mainland or in a free zone",
+      "When your financial year ends",
+      "Whether you are registered for corporate tax and VAT",
+      "The question or deadline in front of you",
+    ],
+  },
+  "accounting-compliance": {
+    about: "accounting and compliance",
+    tips: [
+      "How the books are kept today, and in which software",
+      "How many companies are involved, and roughly how many transactions a month",
+      "The reports you need, and how often",
+      "Any audit, bank or regulator deadline",
+    ],
+  },
+  "business-advisory": {
+    about: "business advisory",
+    tips: [
+      "The decision you are facing",
+      "What a good result would look like",
+      "The figures or plans you already have",
+      "Your timeline",
+    ],
+  },
+};
+const ask = (p) => {
+  const k = ASK[p.slug];
+  return `<section class="ask" aria-labelledby="ask-h"><h2 id="ask-h">Ask Albero about ${k.about}</h2><p>A first message is easier to answer when it covers:</p><ul>${k.tips.map((t) => `<li>${t}</li>`).join("")}</ul>
+<div class="acts"><a class="btn" href="${brief(p)}">Send a brief</a><a class="btn alt" href="${WHATSAPP}?text=${encodeURIComponent(`Hello Albero, I would like to ask about ${k.about}.`)}" target="_blank" rel="noopener">Ask on WhatsApp</a></div></section>`;
+};
+// where "Send a brief" leads: the form on the contact page, with this page's service already chosen
+const brief = (p) => `/contact${ASK[p.slug] ? "?about=" + p.slug : ""}#brief`;
+const band = (p) => `<section class="band contact" id="contact"><div class="wrap split">
+<div><h2>Ready when you are</h2><p>Reach out and we aim to reply within one business day.</p>
+<div class="acts"><a class="btn" href="${WHATSAPP}" target="_blank" rel="noopener">Chat on WhatsApp</a><a class="btn alt" href="${brief(p)}">Send a brief</a></div></div>
 <dl><div><dt>Call</dt><dd><a href="tel:${PHONE}">${PHONE_SHOWN}</a></dd></div>
 <div><dt>Email</dt><dd><a href="mailto:info@alberoconsultancy.com">info@alberoconsultancy.com</a></dd></div>
 <div><dt>Hours</dt><dd>Mon–Sat, 9:00–18:00 (Gulf Standard Time)</dd></div>
 <div><dt>Serving</dt><dd>All seven emirates: ${AREA}. Also the wider GCC.</dd></div>
 <div><dt>Office</dt><dd>SRTIP, Block B/ B51/051 Sharjah<br><a href="https://maps.app.goo.gl/oqKeGGFRvKuiDHdM8" target="_blank" rel="noopener">Open in Maps</a></dd></div></dl>
 </div></section>`;
-const foot = (p) => `</main>${p.slug == "contact" ? "" : band}
+// call, WhatsApp and brief stay within reach at the bottom of a phone screen
+const ICON = {
+  call: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.58 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1Z" fill="currentColor"/></svg>',
+  chat: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.6-1.2A9 9 0 1 0 12 3Z" fill="currentColor"/></svg>',
+  mail: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v.4l-9 5.6-9-5.6Zm0 2.75V17.5A1.5 1.5 0 0 0 4.5 19h15a1.5 1.5 0 0 0 1.5-1.5V9.25l-9 5.6Z" fill="currentColor"/></svg>',
+  moon: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.4 14.6A8.6 8.6 0 0 1 9.4 3.6a8.6 8.6 0 1 0 11 11Z" fill="currentColor"/></svg>',
+};
+const quick = (p) =>
+  `<nav class="quick" aria-label="Contact Albero"><a href="tel:${PHONE}">${ICON.call}Call</a><a href="${WHATSAPP}" target="_blank" rel="noopener">${ICON.chat}WhatsApp</a><a href="${p.slug == "contact" ? "#brief" : brief(p)}">${ICON.mail}Send a brief</a></nav>`;
+const foot = (p) => `${p.slug == "contact" ? "" : band(p)}</main>
 <footer><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6C12 2 22 9 36 5S62 2 76 6S92 8 100 4" fill="none" stroke="#c9dc5a" stroke-width="4" vector-effect="non-scaling-stroke"/></svg>
-<div class="wrap"><div><img src="/assets/logo_eco.png" width="775" height="440" alt="Albero Consultancy"><span>© <span id="year">2026</span> Albero. All rights reserved.</span></div>
+<div class="wrap"><div><img src="/assets/logo_eco-small.png" width="402" height="228" alt="Albero Consultancy"><span>© <span id="year">2026</span> Albero. All rights reserved.</span></div>
 ${cols()}
 <div><b>Albero</b><a href="/">Home</a><a href="/contact">Contact</a><a href="#" aria-label="Albero on LinkedIn">LinkedIn</a><a href="#" aria-label="Albero on X">X</a><a href="#" aria-label="Albero on Instagram">Instagram</a></div></div></footer>
+${quick(p)}
 <script src="/assets/site.js"></script>
 </body></html>`;
 // The fruit marker on the tree is the logo's own mark, drawn softly: a dark ring, a glossy olive core and a teal leaf.
@@ -234,14 +396,33 @@ const fruit = fruitSvg("b");
 const scopes = (h) => `<div class="split scopebox">${art.rings}<div>${h}
 <ul class="scopes">
 <li><button data-s="1" aria-pressed="false"><b>Scope 1</b><span>Direct emissions from sources the company owns or controls, such as boilers, generators and vehicles.</span></button></li>
-<li><button data-s="2" aria-pressed="false"><b>Scope 2</b><span>Emissions from generating the electricity the company buys.</span></button></li>
+<li><button data-s="2" aria-pressed="false"><b>Scope 2</b><span>Emissions from generating the electricity, steam, heating or cooling the company buys.</span></button></li>
 <li><button data-s="3" aria-pressed="false"><b>Scope 3</b><span>Other indirect emissions along the value chain, from suppliers and transport to customers.</span></button></li>
 </ul><p class="src">Source: ${S.ghg}.</p></div></div>`;
 const faq = (q) =>
   q.map(([s, t], i) => `<details${i ? "" : " open"}><summary>${s}</summary><p>${t}</p></details>`).join("");
-const steps = (l) => `<ol class="steps">${l.map(([b, t]) => `<li><b>${b}</b><span>${t}</span></li>`).join("")}</ol>`;
-const checker = `<div class="check"><label for="fye">When does your 2026 financial year end?<select id="fye">${["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"].map((m, i) => `<option value="${i}"${i == 11 ? " selected" : ""}>End of ${m} 2026</option>`).join("")}</select></label>
-<p>Corporate tax return and payment due by</p><div class="due" id="due" aria-live="polite">30 September 2027</div><p id="per" class="src">For a tax period that ends on 31 December 2026.</p></div>`;
+// A third value is the item's date (YYYY-MM-DD): site.js marks dated items once the day has gone by.
+const steps = (l) =>
+  `<ol class="steps">${l.map(([b, t, on]) => `<li${on ? ` data-on="${on}"` : ""}><b>${b}</b><span>${t}</span></li>`).join("")}</ol>`;
+const MONTHS = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+];
+// The filing-date checker. It is built for the year the facts were checked; site.js then sets the years from today's date.
+const Y0 = +STAMP.slice(0, 4);
+const checker = `<div class="check"><div class="pick"><label for="fym">My financial year ends at the end of<select id="fym">${MONTHS.map((m, i) => `<option value="${i}"${i == 11 ? " selected" : ""}>${m}</option>`).join("")}</select></label>
+<label for="fyy">Year<select id="fyy">${[Y0 - 1, Y0, Y0 + 1].map((y) => `<option${y == Y0 ? " selected" : ""}>${y}</option>`).join("")}</select></label></div>
+<p>Corporate tax return and payment due by</p><div class="due" id="due" aria-live="polite">30 September ${Y0 + 1}</div><p id="per" class="src">For a tax period that ends on 31 December ${Y0}.</p></div>`;
 const ESG = inOrder([
   [
     "esg-reporting",
@@ -252,7 +433,7 @@ const ESG = inOrder([
   ],
   [
     "net-zero-planning",
-    "ESG and net zero planning",
+    "Net zero planning",
     "A measured starting point, clear targets and a plan to reach them.",
     "pathway",
     "p-deep",
@@ -284,7 +465,7 @@ const SVC = [
 ];
 // A service's one-line introduction, found by its address. The lists are sorted, so a position in one says nothing.
 const leadOf = (slug) => [...ESG, ...SVC].find((x) => x[0] == slug)[2];
-const SERVICES = require("./services.js")({ S, steps, faq, scopes });
+const SERVICES = require("./services.js")({ S, steps, faq, scopes, titleOf });
 const REP = inOrder(SERVICES.REP),
   COM = inOrder(SERVICES.COM),
   MORE = SERVICES.pages;
@@ -297,7 +478,7 @@ const branch = (t, d, l) =>
 const inner = (p) =>
   head(p) +
   `<section class="inner"><div class="wrap"><div class="copy"><div class="bread"><a href="/">Home</a><span>/</span><span>${p.crumb}</span></div><h1>${p.h1}</h1><p>${p.lead}</p><div class="acts"><a class="btn" href="/contact">Start a conversation</a></div>${WHERE}</div><div class="plate ${p.plate || "p-sky"}">${art[p.art]}</div></div></section>
-<div class="band"><div class="wrap page"><article class="prose"><p class="answer">${p.answer}</p>${p.body}<p class="src">${p.sources.length ? `Sources: ${p.sources.join(", ")}. Checked on ${CHECKED}. ` : ""}General information, not advice.</p></article>
+<div class="band"><div class="wrap page"><article class="prose"><p class="answer">${p.answer}</p>${p.body}${ask(p)}<p class="src">${p.sources.length ? `Sources: ${p.sources.join(", ")}. Checked on ${CHECKED}. ` : ""}General information, not advice.</p></article>
 <aside class="side"><h3>Related services</h3>${
     p.rel
       ? p.rel.map((k) => `<a href="${u(k)}">${NAME[k]}</a>`).join("")
@@ -316,7 +497,7 @@ const P = [
       head(p) +
       `
 <section class="hero"><div class="sun"></div><div class="wrap">
-<div class="copy"><h1>Empowering Enterprises for Tomorrow<small>ESG, net zero and sustainable finance consultancy across the UAE and GCC</small></h1>
+<div class="copy"><p class="kicker">Empowering Enterprises for Tomorrow</p><h1>ESG, net zero and sustainable finance consultancy across the UAE and GCC</h1>
 <p>We simplify compliance, unlock growth opportunities, and provide strategic solutions tailored to your business.</p>
 <div class="acts"><a class="btn" href="/contact">Start a conversation</a><a class="btn alt" href="#esg">Explore ESG services</a></div>${WHERE}</div>
 <div class="scene">${scene}
@@ -332,18 +513,18 @@ ${LEAD.map((s, i) => `<a class="tag ${i == 2 ? "r " : ""}t${i + 1}" href="${u(s[
 <div class="svc">${SVC.map((s) => `<a href="${u(s[0])}"><h3>${s[1]}</h3><p>${s[2]}</p><span>Read more</span></a>`).join("")}</div></div></section>
 <section class="band tint" id="dates"><div class="wrap"><div class="head"><h2>UAE dates worth knowing</h2><p class="lead">Checked against official sources on ${CHECKED}. General information, not advice.</p></div>
 <ol class="when">
-<li><b>30 May 2025</b><p>The UAE climate law took effect. It covers emission sources across the country, free zones included.</p>${S.law}</li>
-<li><b>31 Dec 2026</b><p>Small Business Relief applies only to tax periods ending on or before this date.</p>${S.sbr}</li>
-<li><b>1 Jan 2027</b><p>E-invoicing starts for businesses in scope with revenue of AED 50 million or more.</p>${S.einv}</li>
-<li><b>1 Jul 2027</b><p>E-invoicing starts for businesses in scope with revenue below AED 50 million.</p>${S.einv}</li>
-<li><b>30 Sep 2027</b><p>Corporate tax return and payment are due for a 2026 calendar year.</p>${S.file}</li>
+<li data-on="2025-05-30" data-done="In force"><b>30 May 2025</b><p>The UAE climate law took effect. It covers emission sources across the country, free zones included.</p>${S.law}</li>
+<li data-on="2026-12-31"><b>31 Dec 2026</b><p>Small Business Relief applies only to tax periods ending on or before this date.</p>${S.sbr}</li>
+<li data-on="2027-01-01" data-done="In force"><b>1 Jan 2027</b><p>Start date for e-invoicing for businesses in scope with revenue of AED 50 million or more.</p>${S.einv}</li>
+<li data-on="2027-07-01" data-done="In force"><b>1 Jul 2027</b><p>Start date for e-invoicing for businesses in scope with revenue below AED 50 million.</p>${S.einv}</li>
+<li data-on="2027-09-30"><b>30 Sep 2027</b><p>Due date for the corporate tax return and payment for a 2026 calendar year.</p>${S.file}</li>
 <li><b>2050</b><p>The UAE’s target year for net zero emissions.</p>${S.nz}</li>
 </ol></div></section>
 <section class="band"><div class="wrap split" style="align-items:start"><div><h2>Questions businesses ask</h2><p class="lead">Short answers, each with its source.</p></div><div style="gap:0">${faq(
         [
           [
             "What does net zero mean?",
-            `Cutting greenhouse gas emissions as far as possible and balancing what remains with removals. The UAE’s national target year is 2050. Sources: ${S.ipcc}, ${S.nz}.`,
+            `Greenhouse gas emissions balanced by removals. In practice a company cuts its emissions as far as it can first. The UAE’s national target year is 2050. Sources: ${S.ipcc}, ${S.nz}.`,
           ],
           [
             "What is an ESG report?",
@@ -381,8 +562,8 @@ ${LEAD.map((s, i) => `<a class="tag ${i == 2 ? "r " : ""}t${i + 1}" href="${u(s[
     path: "/esg-reporting",
     crumb: "ESG reporting",
     art: "report",
-    title: "ESG Reporting in the UAE &amp; GCC: Abu Dhabi, Dubai, Sharjah | Albero",
-    desc: "ESG reporting across the UAE and GCC, including Abu Dhabi, Dubai and Sharjah: what an ESG report covers, the GRI and IFRS standards, and the UAE climate law.",
+    title: titleOf("ESG Reporting"),
+    desc: "What an ESG report covers, the GRI and IFRS standards, and the UAE rules to know. ESG reporting support in Dubai, Abu Dhabi, Sharjah and the GCC.",
     h1: "ESG reporting across the UAE and GCC",
     lead: leadOf("esg-reporting"),
     answer:
@@ -431,13 +612,13 @@ ${LEAD.map((s, i) => `<a class="tag ${i == 2 ? "r " : ""}t${i + 1}" href="${u(s[
     crumb: "Net zero planning",
     art: "pathway",
     plate: "p-deep",
-    title: "Net Zero &amp; ESG Planning in the UAE &amp; GCC: Abu Dhabi, Dubai, Sharjah | Albero",
-    desc: "ESG and net zero planning across the UAE and GCC, including Abu Dhabi, Dubai and Sharjah: what net zero means, the three emission scopes and what a plan contains.",
-    h1: "Net zero and ESG planning across the UAE and GCC",
+    title: titleOf("Net Zero Planning"),
+    desc: "What net zero means, the three emission scopes and what a plan contains. Net zero and ESG planning in Dubai, Abu Dhabi, Sharjah and the GCC.",
+    h1: "Net zero planning across the UAE and GCC",
     lead: leadOf("net-zero-planning"),
     answer:
-      "Net zero means cutting greenhouse gas emissions as far as possible and balancing what remains with removals. The UAE has set 2050 as its national target year.",
-    sources: [S.ipcc, S.ghg, S.nz, S.law],
+      "Net zero means greenhouse gas emissions are balanced by removals. In practice a company cuts its emissions as far as it can first. The UAE has set 2050 as its national target year.",
+    sources: [S.ipcc, S.ar6, S.ghg, S.nz, S.law],
     body: `
 <h2 id="scopes">Start with the footprint</h2>${scopes("<p>The Greenhouse Gas Protocol sorts a company’s emissions into three scopes.</p>")}
 <h2>What a net zero plan contains</h2>${steps([
@@ -447,6 +628,7 @@ ${LEAD.map((s, i) => `<a class="tag ${i == 2 ? "r " : ""}t${i + 1}" href="${u(s[
       ["The remainder", "Emissions that cannot be cut are balanced with removals."],
       ["Progress reports", "Figures updated every year."],
     ])}
+<p>A net zero plan is often one part of a wider ESG plan, which sets goals for social and governance topics in the same way: a starting point, a target and a date.</p>
 <h2>The UAE context</h2>
 <ul><li>The UAE has committed to net zero emissions by 2050 and published a national pathway to reach it.</li>
 <li>The climate law, Federal Decree-Law No. 11 of 2024, took effect on 30 May 2025. It asks emission sources to cut emissions by one or more listed means, starting with better energy efficiency and clean energy.</li></ul>
@@ -457,7 +639,7 @@ ${LEAD.map((s, i) => `<a class="tag ${i == 2 ? "r " : ""}t${i + 1}" href="${u(s[
       ],
       [
         "Which emissions does a plan have to include?",
-        "Scopes 1 and 2 are the minimum under the GHG Protocol. Scope 3 is optional there, though many targets include the parts that matter most.",
+        "Scopes 1 and 2 are the minimum under the GHG Protocol. Scope 3 is optional there, though many targets include the parts that matter most, and IFRS S2 requires it.",
       ],
     ])}</div>`,
   },
@@ -475,8 +657,8 @@ ${LEAD.map((s, i) => `<a class="tag ${i == 2 ? "r " : ""}t${i + 1}" href="${u(s[
     crumb: "Sustainable finance",
     art: "finance",
     plate: "p-olive",
-    title: "Sustainable Finance Advisory in the UAE &amp; GCC: Abu Dhabi, Dubai, Sharjah | Albero",
-    desc: "Sustainable finance across the UAE and GCC, including Abu Dhabi, Dubai and Sharjah: green bonds and loans, sustainability-linked finance and what lenders look for.",
+    title: titleOf("Sustainable Finance Advisory"),
+    desc: "Green bonds and loans, sustainability-linked finance and what lenders look for. Sustainable finance advisory in Dubai, Abu Dhabi, Sharjah and the GCC.",
     h1: "Sustainable finance across the UAE and GCC",
     lead: leadOf("sustainable-finance"),
     answer:
@@ -485,7 +667,7 @@ ${LEAD.map((s, i) => `<a class="tag ${i == 2 ? "r " : ""}t${i + 1}" href="${u(s[
     body: `
 <h2>Two main forms</h2><div class="versus"><div class="a"><h3>Use of proceeds</h3><p>Green bonds and green loans. The money goes only to eligible green projects.</p><ul><li>Use of proceeds</li><li>Project evaluation and selection</li><li>Management of proceeds</li><li>Reporting</li></ul><p>The four components of the Green Bond Principles.</p></div>
 <div class="b"><h3>Sustainability-linked</h3><p>Loans and bonds for general use. Terms such as the interest margin move with the borrower’s results against sustainability targets agreed in advance.</p></div></div>
-<h2>What lenders and investors usually look for</h2><ul><li>Eligible projects or targets described clearly</li><li>Proceeds tracked separately</li><li>A report at least once a year</li><li>An external review, which the Green Bond Principles recommend</li></ul>
+<h2>What lenders and investors usually look for</h2><ul><li>Eligible projects or targets described clearly</li><li>Proceeds tracked separately</li><li>A report at least once a year</li><li>An outside check: the Green Bond Principles recommend an external review, and the loan principles require each sustainability target to be verified independently at least once a year</li></ul>
 <h2>The UAE context</h2><p>The UAE Sustainable Finance Working Group was set up in 2019. Its members include UAE ministries, the Central Bank of the UAE, the Securities and Commodities Authority, the regulators of ADGM and DIFC, and the UAE’s stock exchanges. It has issued principles on climate-related financial risks (November 2023) and on sustainability-related disclosures (June 2024).</p>
 <h2>Common questions</h2><div>${faq([
       [
@@ -503,40 +685,49 @@ ${LEAD.map((s, i) => `<a class="tag ${i == 2 ? "r " : ""}t${i + 1}" href="${u(s[
     path: "/tax-advisory",
     crumb: "Tax Advisory",
     art: "calendar",
-    title: "Tax Advisory in the UAE &amp; GCC: Abu Dhabi, Dubai, Sharjah | Albero",
-    desc: "Tax advisory across the UAE and GCC, including Abu Dhabi, Dubai and Sharjah, with a plain guide to UAE corporate tax and VAT: rates, thresholds, deadlines and sources.",
+    title: titleOf("Tax Advisory"),
+    desc: "A plain guide to UAE corporate tax and VAT: rates, thresholds and a filing-date checker. Tax advisory in Dubai, Abu Dhabi, Sharjah and the GCC.",
     h1: "Tax advisory across the UAE and GCC",
     lead: leadOf("tax-advisory"),
     answer:
       "The UAE taxes business income above AED 375,000 at 9%, and income up to that amount at 0%. The return and payment are due within nine months of the end of the tax period.",
     sources: [S.ct, S.file, S.sbr, S.vat],
     body: `
-<h2>Find your filing date</h2>${checker}
-<h2>Corporate tax</h2><p>Small Business Relief lets an eligible UAE resident business be treated as having no taxable income, if its revenue was AED 3 million or less in this and every earlier tax period. It is available for tax periods that end on or before 31 December 2026.</p><p>The relief is not automatic. It is chosen inside the return, so the business must still file.</p>
-<h2>VAT</h2><ul><li>Registration is mandatory for UAE residents once taxable supplies and imports pass AED 375,000 over 12 months, or are expected to within 30 days.</li><li>Voluntary registration starts at AED 187,500.</li><li>Returns and payment are due by the 28th day after the tax period ends.</li></ul>`,
+<p class="note">The rules on this page are the UAE’s. ${GCC.slice(0, -1).join(", ")} and ${GCC[4]} each set their own.</p>
+<h2>Find your UAE filing date</h2>${checker}
+<h2>UAE corporate tax</h2><p>Small Business Relief lets an eligible UAE resident business be treated as having no taxable income, if its revenue was AED 3 million or less in this and every earlier tax period. It is available for tax periods that end on or before 31 December 2026.</p><p>The relief is not automatic. It is chosen inside the return, so the business must still file.</p>
+<h2>UAE VAT</h2><ul><li>Registration is mandatory for UAE residents once taxable supplies and imports pass AED 375,000 over 12 months, or are expected to within 30 days.</li><li>Voluntary registration starts at AED 187,500.</li><li>Returns and payment are due by the 28th day after the tax period ends.</li></ul>`,
   },
   {
     slug: "accounting-compliance",
     path: "/accounting-compliance",
     crumb: "Accounting &amp; Compliance",
     art: "ledger",
-    title: "Accounting &amp; Compliance in the UAE &amp; GCC: Abu Dhabi, Dubai, Sharjah | Albero",
-    desc: "Accounting and compliance across the UAE and GCC, including Abu Dhabi, Dubai and Sharjah, with the UAE e-invoicing dates for 2026 and 2027 and their official source.",
+    title: titleOf("Accounting &amp; Compliance"),
+    desc: "UAE accounting rules in brief: which standards apply, who needs an audit, how long to keep records, and the e-invoicing dates. Serving the UAE and GCC.",
     h1: "Accounting and compliance across the UAE and GCC",
     lead: leadOf("accounting-compliance"),
     answer:
-      "The UAE’s e-invoicing system starts in 2027. Businesses in scope with revenue of AED 50 million or more begin on 1 January 2027, and the rest on 1 July 2027.",
-    sources: [S.einv],
+      "For UAE corporate tax, financial statements follow IFRS, or IFRS for SMEs where revenue is AED 50 million or less. Records are kept for at least seven years, and e-invoicing becomes mandatory in stages from 1 January 2027.",
+    sources: [S.acct, S.rec, S.einv],
     body: `
-<h2>E-invoicing dates</h2>${steps([
+<p class="note">The rules on this page are the UAE’s. ${GCC.slice(0, -1).join(", ")} and ${GCC[4]} each set their own.</p>
+<h2>What accounting and compliance work covers</h2><div class="cols3"><div><h3>Bookkeeping</h3><p>Sales, purchases, payroll and bank activity, recorded as they happen.</p></div><div><h3>Financial statements</h3><p>The year’s results and position, prepared to the accounting standard that applies.</p></div><div><h3>Filings and records</h3><p>Corporate tax and VAT returns, and the documents that support them.</p></div></div>
+<h2>UAE accounting rules to know</h2>
+<ul><li><b>Standards.</b> For corporate tax, the accepted accounting standards are IFRS and, for a business with revenue of AED 50 million or less in the tax period, IFRS for SMEs.</li>
+<li><b>Cash basis.</b> A business with revenue of AED 3 million or less in the tax period may prepare its financial statements on the cash basis.</li>
+<li><b>Audit.</b> Audited financial statements are required from taxable persons with revenue above AED 50 million in the tax period, and from every Qualifying Free Zone Person. Tax groups have their own audit rules.</li>
+<li><b>Records.</b> Records are kept for at least seven years after the end of the tax period they relate to.</li></ul>
+<h2>UAE e-invoicing dates</h2>${steps([
       [
         "30 October 2026",
         "Deadline for businesses with revenue of AED 50 million or more to appoint an Accredited Service Provider.",
+        "2026-10-30",
       ],
-      ["1 January 2027", "Those businesses start using the system."],
-      ["31 March 2027", "Deadline for businesses below AED 50 million to appoint a provider."],
-      ["1 July 2027", "Those businesses start using the system."],
-      ["1 October 2027", "Government entities start using the system."],
+      ["1 January 2027", "Start date for those businesses.", "2027-01-01"],
+      ["31 March 2027", "Deadline for businesses below AED 50 million to appoint a provider.", "2027-03-31"],
+      ["1 July 2027", "Start date for those businesses.", "2027-07-01"],
+      ["1 October 2027", "Start date for government entities.", "2027-10-01"],
     ])}
 <p class="src">Read the decision for which businesses and transactions are in scope.</p>`,
   },
@@ -545,8 +736,8 @@ ${LEAD.map((s, i) => `<a class="tag ${i == 2 ? "r " : ""}t${i + 1}" href="${u(s[
     path: "/business-advisory",
     crumb: "Business Advisory",
     art: "compass",
-    title: "Business Advisory in the UAE &amp; GCC: Abu Dhabi, Dubai, Sharjah | Albero",
-    desc: "Business advisory across the UAE and GCC, including Abu Dhabi, Dubai and Sharjah: what advisory work covers and the questions to settle before you start.",
+    title: titleOf("Business Advisory"),
+    desc: "What business advisory covers, when companies use it and how the work usually runs. For businesses in Dubai, Abu Dhabi, Sharjah and the GCC.",
     h1: "Business advisory across the UAE and GCC",
     lead: leadOf("business-advisory"),
     answer:
@@ -554,14 +745,22 @@ ${LEAD.map((s, i) => `<a class="tag ${i == 2 ? "r " : ""}t${i + 1}" href="${u(s[
     sources: [],
     body: `
 <h2>What advisory work typically covers</h2><div class="cols3"><div><h3>Planning</h3><p>Budgets, forecasts and cash flow.</p></div><div><h3>Growth</h3><p>New markets, pricing and investment cases.</p></div><div><h3>Change</h3><p>Restructuring, succession and exits.</p></div></div>
-<h2>Questions to settle before you start</h2><ul><li>What decision does the work need to support?</li><li>What will be delivered, and by when?</li><li>Who does the work day to day?</li><li>How are fees set?</li><li>How will you know it worked?</li></ul>`,
+<h2>When businesses bring in an adviser</h2><ul><li>Before raising funding or borrowing</li><li>Before entering a new market, including another GCC state</li><li>When costs or cash flow need attention</li><li>Ahead of a sale, a merger or a handover to the next generation</li><li>When new rules change how the business runs, such as corporate tax or e-invoicing</li></ul>
+<h2>How the work usually runs</h2>${steps([
+      ["Define the decision", "What has to be decided, by whom and by when."],
+      ["Gather the figures", "Accounts, forecasts, contracts and market data."],
+      ["Test the options", "What each choice costs, earns and risks."],
+      ["Recommend", "One course of action, with the reasons for it."],
+      ["Follow through", "A plan, owners and dates, then a check on the results."],
+    ])}
+<p>Advisory work often touches sustainability as well. Funding terms can depend on it, as <a href="/sustainable-finance">sustainable finance</a> explains, and customers may ask for an <a href="/esg-ratings-questionnaires">ESG rating</a>.</p>`,
   },
   {
     slug: "contact",
     path: "/contact",
     crumb: "Contact",
-    title: "Contact Albero Consultancy | Sharjah Office, Serving the UAE &amp; GCC",
-    desc: "Call, email or WhatsApp Albero Consultancy. Office at SRTIP, Sharjah, serving Abu Dhabi, Dubai, all the emirates and the GCC. Open Monday to Saturday, 9:00 to 18:00.",
+    title: "Contact Albero Consultancy | Sharjah, UAE &amp; GCC",
+    desc: "Call, email or WhatsApp Albero Consultancy, or send a brief. Office at SRTIP, Sharjah, serving all seven emirates and the GCC. Open Monday to Saturday.",
     html: (p) =>
       head(p) +
       `
@@ -574,7 +773,21 @@ ${LEAD.map((s, i) => `<a class="tag ${i == 2 ? "r " : ""}t${i + 1}" href="${u(s[
 <div class="row"><b>Serving</b><span class="big">All seven emirates and the GCC</span><small>${AREA}, and the wider GCC.</small></div>
 <a class="row" href="mailto:info@alberoconsultancy.com?subject=Project%20Brief%20%E2%80%94%20Albero"><b>Project briefs</b><span class="big">Send a brief</span><small>Prefer sending a one‑pager? Email us your brief and we’ll take it from there.</small></a>
 <div class="row"><b>Social</b><span class="soc"><a href="#" aria-label="Albero on LinkedIn">LinkedIn</a><a href="#" aria-label="Albero on X">X</a><a href="#" aria-label="Albero on Instagram">Instagram</a></span><small></small></div>
-</div></div></div>` +
+</div>
+<section class="brief" id="brief" aria-labelledby="brief-h"><div><h2 id="brief-h">Send a brief</h2><p>Write a few lines here, then send them from your own email or WhatsApp. Nothing is sent until you press send there.</p>
+<div class="tips" id="b-tips" hidden><b>Worth including</b><ul></ul></div></div>
+<form id="bform" data-mail="info@alberoconsultancy.com" data-wa="${WHATSAPP}">
+<label for="b-name">Your name<input id="b-name" autocomplete="name"></label>
+<label for="b-co">Company<input id="b-co" autocomplete="organization"></label>
+<label for="b-about">What you need help with<select id="b-about"><option value="">Not sure yet</option>${ORDER.filter(
+        (k) => ASK[k],
+      )
+        .map((k) => `<option value="${k}" data-tips="${ASK[k].tips.join("|")}">${NAME[k]}</option>`)
+        .join("")}</select></label>
+<label for="b-msg">Details<textarea id="b-msg" rows="6"></textarea></label>
+<div class="acts"><button class="btn" type="submit">Send by email</button><button class="btn alt" type="button" id="b-wa">Send on WhatsApp</button></div>
+</form></section>
+</div></div>` +
       foot(p),
   },
 ];
@@ -615,7 +828,7 @@ const ORG = {
     telephone: PHONE,
     email: "info@alberoconsultancy.com",
     contactType: "customer service",
-    areaServed: "AE",
+    areaServed: ["AE", "BH", "KW", "OM", "QA", "SA"],
     availableLanguage: "English",
   },
 };
@@ -627,12 +840,6 @@ const SITE = {
   url: BASE + "/",
   publisher: { "@id": ORG["@id"] },
 };
-const plain = (h) =>
-  h
-    .replace(/<[^>]+>/g, "")
-    .replace(/&amp;/g, "&")
-    .replace(/\s+/g, " ")
-    .trim();
 // The questions and answers are read back out of the finished page, so the data always matches the visible text.
 const ld = (p, html) => {
   const url = BASE + p.path,
@@ -681,6 +888,10 @@ const ld = (p, html) => {
 
 const write = (file, text) => fs.writeFileSync(ROOT + file, text);
 for (const p of P) {
+  if (plain(p.title).length > 60 || plain(p.desc).length > 160)
+    throw new Error(
+      `${p.slug}: title ${plain(p.title).length} or description ${plain(p.desc).length} characters is too long`,
+    );
   const html = (p.html || inner)(p);
   write((p.slug == "home" ? "index" : p.slug) + ".html", html.replace("<!--ld-->", ld(p, html)));
 }
