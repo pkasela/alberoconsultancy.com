@@ -331,6 +331,24 @@ html:not(.js) .more {
 .burger {
   display: none;
 }
+/* dark mode switch: a round icon button, shown only when scripts run */
+.eco-toggle {
+  display: none;
+  width: 44px;
+  padding: 0;
+  place-items: center;
+}
+.js .eco-toggle {
+  display: grid;
+}
+.eco-toggle svg {
+  width: 20px;
+  height: 20px;
+}
+.eco-toggle[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
 .btn {
   display: inline-block;
   background: var(--ink);
@@ -399,16 +417,17 @@ html:not(.js) .more {
   align-content: start;
   padding-block: clamp(36px, 5vw, 68px) calc(var(--tw) * 0.4);
 }
-h1 small {
-  display: block;
+.kicker {
   font:
-    650 1.12rem/1.4 "Albert Sans",
-    "Avenir Next",
+    600 1.2rem/1.3 Outfit,
+    "Albert Sans",
     system-ui,
     sans-serif;
-  letter-spacing: 0;
-  margin-top: 20px;
-  max-width: 30ch;
+  color: var(--link);
+}
+.hero h1 {
+  font-size: clamp(2.1rem, 4.3vw, 3.5rem);
+  max-width: 15em;
 }
 .copy p {
   font-size: 1.2rem;
@@ -1357,7 +1376,8 @@ select {
   .mega b {
     display: flex;
     align-items: flex-end;
-    min-height: 3.3em;
+    line-height: 1.3;
+    min-height: calc(2.6em + 12px);
   }
   body {
     font-size: 16px;
@@ -1376,7 +1396,6 @@ select {
   .top .wrap {
     gap: 8px 10px;
   }
-  .eco-toggle,
   .burger {
     padding: 8px 12px;
     font-size: 14.5px;
@@ -1384,6 +1403,146 @@ select {
   .brand img {
     width: 120px;
     height: 68px;
+  }
+}
+/* a line that says whose rules the page describes */
+.note {
+  border-left: 4px solid var(--olive);
+  padding: 4px 0 4px 16px;
+  font-weight: 600;
+}
+/* dated items that have gone by */
+.past b {
+  color: var(--soft);
+}
+.past em {
+  font:
+    650 12.5px/1 "Albert Sans",
+    system-ui,
+    sans-serif;
+  letter-spacing: 0.02em;
+  vertical-align: middle;
+  white-space: nowrap;
+  border: 1.5px solid currentColor;
+  border-radius: 99px;
+  padding: 3px 8px;
+}
+/* filing checker: month and year side by side */
+.pick {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 12px;
+  align-items: end;
+}
+/* what to tell Albero, at the end of each service page */
+.ask {
+  background: var(--tint);
+  border-radius: 18px;
+  padding: clamp(22px, 3vw, 32px);
+  margin-top: 28px;
+  display: grid;
+  gap: 14px;
+}
+.prose .ask h2 {
+  margin-top: 0;
+}
+/* brief form on the contact page */
+.brief {
+  display: none;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 64px);
+  margin-top: 56px;
+  scroll-margin-top: 20px;
+}
+.js .brief {
+  display: grid;
+}
+.brief > div {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+.tips {
+  background: var(--tint);
+  border-radius: 14px;
+  padding: 18px 20px;
+}
+.tips ul {
+  margin: 8px 0 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 6px;
+}
+.brief form {
+  display: grid;
+  gap: 16px;
+}
+.brief label {
+  display: grid;
+  gap: 6px;
+  font-weight: 650;
+}
+input,
+textarea {
+  font: inherit;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--ink);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  width: 100%;
+}
+textarea {
+  resize: vertical;
+}
+button.btn {
+  border: 0;
+  cursor: pointer;
+}
+button.btn.alt {
+  border: 1.5px solid var(--ink);
+}
+/* call, WhatsApp and brief, fixed to the bottom of a phone screen */
+.quick {
+  display: none;
+}
+@media (max-width: 700px) {
+  .quick {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 40;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    background: #0b0d12;
+    padding-bottom: env(safe-area-inset-bottom);
+    box-shadow: 0 -6px 18px rgb(0 0 0 / 0.18);
+  }
+  .quick a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 54px;
+    color: #fff;
+    font-weight: 650;
+    font-size: 15px;
+    text-decoration: none;
+  }
+  .quick a + a {
+    border-left: 1px solid #2c313b;
+  }
+  .quick svg {
+    width: 18px;
+    height: 18px;
+    color: #c9dc5a;
+  }
+  body {
+    padding-bottom: calc(54px + env(safe-area-inset-bottom));
+  }
+  .brief,
+  .pick {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 .eco * {

@@ -33,11 +33,15 @@ jobs:
         uses: actions/checkout@v4
       - name: Setup Pages
         uses: actions/configure-pages@v5
+      # Only the site itself is published. The build scripts and the README stay in the repository.
+      - name: Collect the site's files
+        run: |
+          mkdir _site
+          tar --exclude=./.git --exclude=./.github --exclude=./.gitignore --exclude=./tools --exclude=./README.md --exclude=./_site -cf - . | tar -xf - -C _site
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          # Upload entire repository
-          path: '.'
+          path: '_site'
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4

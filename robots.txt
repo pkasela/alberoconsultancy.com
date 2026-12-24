@@ -1,6 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /tools/
 
 User-agent: Googlebot
 User-agent: Google-Extended
@@ -13,6 +12,5 @@ User-agent: ClaudeBot
 User-agent: PerplexityBot
 User-agent: Perplexity-User
 Allow: /
-Disallow: /tools/
 
 Sitemap: https://alberoconsultancy.com/sitemap.xml

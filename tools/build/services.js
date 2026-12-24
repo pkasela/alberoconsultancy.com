@@ -1,6 +1,6 @@
 // The eight supporting ESG services: five on the reporting branch and three on the communications branch.
 // Each page explains its subject in general terms, with named sources. None of it is a claim about Albero.
-module.exports = ({ S, steps, faq, scopes }) => {
+module.exports = ({ S, steps, faq, scopes, titleOf }) => {
   const L = (k, t) => `<a href="/${k}">${t}</a>`;
   // [slug, name, one-line introduction, illustration]
   const REP = [
@@ -61,8 +61,8 @@ module.exports = ({ S, steps, faq, scopes }) => {
   };
   const pages = [
     page(0, 0, {
-      title: "Carbon Footprint Reports in the UAE &amp; GCC: Abu Dhabi, Dubai, Sharjah | Albero",
-      desc: "Carbon footprint reports across the UAE and GCC, including Abu Dhabi, Dubai and Sharjah: what a footprint measures, the three emission scopes and what the report contains.",
+      title: titleOf("Carbon Footprint Reports"),
+      desc: "What a carbon footprint measures, the three emission scopes and what the report contains. For businesses in Dubai, Abu Dhabi, Sharjah and the GCC.",
       h1: "Carbon footprint reports across the UAE and GCC",
       rel: [
         "net-zero-planning",
@@ -75,7 +75,7 @@ module.exports = ({ S, steps, faq, scopes }) => {
         "A carbon footprint report states how much greenhouse gas a company’s activities release in a year. The usual method is the GHG Protocol Corporate Standard, which sorts emissions into three scopes.",
       sources: [S.ghg, S.law],
       body: `
-<h2>The three scopes</h2>${scopes("<p>Scopes 1 and 2 are the minimum a company reports under the GHG Protocol. Scope 3 is optional.</p>")}
+<h2>The three scopes</h2>${scopes("<p>Scopes 1 and 2 are the minimum a company reports under the GHG Protocol. Scope 3 is optional under that standard, but IFRS S2 requires it.</p>")}
 <h2>What the report contains</h2><ul><li><b>The boundary.</b> Which companies, sites and activities are counted.</li><li><b>The year.</b> The period covered, and a base year to compare later years against.</li><li><b>The results.</b> Emissions for each scope, in tonnes of carbon dioxide equivalent.</li><li><b>The workings.</b> The activity data and emission factors behind each figure.</li></ul>
 <h2>How a footprint is put together</h2>${steps([
         ["Set the boundary", "Decide which operations are included."],
@@ -85,11 +85,11 @@ module.exports = ({ S, steps, faq, scopes }) => {
         ["Repeat each year", "So progress can be measured against the base year."],
       ])}
 <h2>Where the footprint leads</h2><p>It is the baseline for a ${L("net-zero-planning", "net zero plan")}, a section of the ${L("esg-reporting", "ESG report")} and the source of the emissions figures in a ${L("climate-risk-disclosure", "climate risk disclosure")}.</p>
-<p>In the UAE, emission sources that the Ministry of Climate Change and Environment designates must measure and report their greenhouse gas emissions under Federal Decree-Law No. 11 of 2024.</p>
+<p>In the UAE, emission sources designated by the Ministry of Climate Change and Environment and the competent authority in each emirate must measure and report their greenhouse gas emissions under Federal Decree-Law No. 11 of 2024.</p>
 <h2>Common questions</h2><div>${faq([
         [
           "Do we have to count Scope 3?",
-          "The GHG Protocol Corporate Standard requires Scopes 1 and 2 and leaves Scope 3 optional. Some customers and lenders ask for it as well.",
+          "The GHG Protocol Corporate Standard requires Scopes 1 and 2 and leaves Scope 3 optional. IFRS S2 does require Scope 3, and some customers and lenders ask for it as well.",
         ],
         [
           "What does carbon dioxide equivalent mean?",
@@ -98,8 +98,8 @@ module.exports = ({ S, steps, faq, scopes }) => {
       ])}</div>`,
     }),
     page(0, 1, {
-      title: "Materiality Assessments in the UAE &amp; GCC: Abu Dhabi, Dubai, Sharjah | Albero",
-      desc: "Materiality assessments across the UAE and GCC, including Abu Dhabi, Dubai and Sharjah: how a company finds the sustainability topics to manage and report, following GRI 3.",
+      title: titleOf("Materiality Assessments"),
+      desc: "How a company finds the sustainability topics to manage and report, following GRI 3. Materiality assessments in Dubai, Abu Dhabi, Sharjah and the GCC.",
       h1: "Materiality assessments across the UAE and GCC",
       rel: [
         "stakeholder-engagement",
@@ -134,8 +134,8 @@ module.exports = ({ S, steps, faq, scopes }) => {
       ])}</div>`,
     }),
     page(0, 2, {
-      title: "ESG Ratings &amp; Questionnaires in the UAE &amp; GCC: Abu Dhabi, Dubai, Sharjah | Albero",
-      desc: "ESG ratings and questionnaires across the UAE and GCC, including Abu Dhabi, Dubai and Sharjah: how CDP and EcoVadis score a company, and what preparing an answer involves.",
+      title: titleOf("ESG Ratings &amp; Questionnaires"),
+      desc: "How CDP and EcoVadis score a company, and what preparing an answer involves. ESG ratings support in Dubai, Abu Dhabi, Sharjah and the GCC.",
       h1: "ESG ratings and questionnaires across the UAE and GCC",
       rel: [
         "esg-reporting",
@@ -149,7 +149,7 @@ module.exports = ({ S, steps, faq, scopes }) => {
       sources: [S.cdp, S.eco],
       body: `
 <h2>CDP</h2><p>Companies disclose through CDP’s questionnaire and are scored on climate change, forests and water security. Each score is a letter from D- to A. The letters mark four levels: Disclosure, Awareness, Management and Leadership.</p>
-<h2>EcoVadis</h2><p>EcoVadis rates a company on four themes: environment, labour and human rights, ethics, and sustainable procurement. Each theme, and the overall result, is scored from 0 to 100. Medals go by rank among rated companies: platinum for the top 1%, gold for the top 5%, silver for the top 15% and bronze for the top 35%.</p>
+<h2>EcoVadis</h2><p>EcoVadis rates a company on four themes: environment, labour and human rights, ethics, and sustainable procurement. Each theme, and the overall result, is scored from 0 to 100. Medals go by rank among rated companies, and from 1 January 2027 among rated companies of a similar size: platinum for the top 1%, gold for the top 5%, silver for the top 15% and bronze for the top 35%. A medal also needs a score of at least 30 on every theme.</p>
 <h2>Customer and lender questionnaires</h2><p>Large buyers and banks also send their own ESG questionnaires. The questions overlap, so answers and evidence prepared once can be used again.</p>
 <h2>What preparing an answer involves</h2>${steps([
         ["Read the questions and the scoring", "Know what earns points before writing anything."],
@@ -170,8 +170,8 @@ module.exports = ({ S, steps, faq, scopes }) => {
       ])}</div>`,
     }),
     page(0, 3, {
-      title: "Climate Risk Disclosure (IFRS S2) in the UAE &amp; GCC: Abu Dhabi, Dubai, Sharjah | Albero",
-      desc: "Climate risk disclosure across the UAE and GCC, including Abu Dhabi, Dubai and Sharjah: the four parts of IFRS S2, and physical and transition risks.",
+      title: titleOf("Climate Risk Disclosure (IFRS S2)"),
+      desc: "The four parts of IFRS S2, physical and transition risks, and scenario analysis. Climate risk disclosure in Dubai, Abu Dhabi, Sharjah and the GCC.",
       h1: "Climate risk disclosure across the UAE and GCC",
       rel: [
         "carbon-footprint-reports",
@@ -182,7 +182,7 @@ module.exports = ({ S, steps, faq, scopes }) => {
       ],
       answer:
         "A climate risk disclosure tells lenders, investors and customers how climate change could affect a company’s finances, and what the company is doing about it. The standard for it is IFRS S2, which follows the structure of the earlier TCFD recommendations.",
-      sources: [S.ifrs2, S.ifrs],
+      sources: [S.ifrs2],
       body: `
 <h2>The four parts of IFRS S2</h2><ul><li><b>Governance.</b> Who oversees climate-related risks and opportunities.</li><li><b>Strategy.</b> The risks and opportunities, their current and expected financial effects, and how well the business holds up under different climate scenarios.</li><li><b>Risk management.</b> How the company identifies, assesses, prioritises and monitors those risks.</li><li><b>Metrics and targets.</b> Greenhouse gas emissions, other climate measures and any targets the company has set.</li></ul>
 <h2>Two kinds of risk</h2><div class="versus"><div class="a"><h3>Physical</h3><p>Damage and disruption from the climate itself, such as flooding, heat stress and water stress.</p></div><div class="b"><h3>Transition</h3><p>The cost of moving to a lower-carbon economy, such as new rules, carbon prices and changing demand.</p></div></div>
@@ -195,13 +195,13 @@ module.exports = ({ S, steps, faq, scopes }) => {
         ],
         [
           "Do we need a carbon footprint first?",
-          "In practice, yes. Greenhouse gas emissions are among the metrics IFRS S2 asks for.",
+          "In practice, yes. IFRS S2 asks for Scope 1, 2 and 3 emissions, though Scope 3 may be left out in the first year of reporting.",
         ],
       ])}</div>`,
     }),
     page(0, 4, {
-      title: "ESG Assurance Readiness in the UAE &amp; GCC: Abu Dhabi, Dubai, Sharjah | Albero",
-      desc: "Assurance readiness across the UAE and GCC, including Abu Dhabi, Dubai and Sharjah: what sustainability assurance is, the ISSA 5000 standard, and how to prepare for it.",
+      title: titleOf("ESG Assurance Readiness"),
+      desc: "What sustainability assurance is, the ISSA 5000 standard and how to prepare for it. Assurance readiness in Dubai, Abu Dhabi, Sharjah and the GCC.",
       h1: "Assurance readiness across the UAE and GCC",
       rel: [
         "esg-reporting",
@@ -215,7 +215,7 @@ module.exports = ({ S, steps, faq, scopes }) => {
       sources: [S.issa],
       body: `
 <h2>The standard assurers work to</h2><p>ISSA 5000 is the international standard for sustainability assurance, from the International Auditing and Assurance Standards Board. It is effective for periods beginning on or after 15 December 2026 and covers both limited and reasonable assurance. Where it is adopted, it takes the place of ISAE 3000 (Revised) and ISAE 3410 for sustainability assurance.</p>
-<h2>Two levels of assurance</h2><div class="versus"><div class="a"><h3>Limited</h3><p>The lighter level. The practitioner does substantially less work than for reasonable assurance, so the conclusion gives less confidence.</p></div><div class="b"><h3>Reasonable</h3><p>The higher level. The practitioner does more work, and the conclusion is stated in positive terms.</p></div></div>
+<h2>Two levels of assurance</h2><div class="versus"><div class="a"><h3>Limited</h3><p>The lighter level. The practitioner does less work than for reasonable assurance, so the level of assurance is substantially lower.</p></div><div class="b"><h3>Reasonable</h3><p>The higher level. The practitioner does more work, and the conclusion is stated in positive terms.</p></div></div>
 <h2>What getting ready involves</h2>${steps([
         ["List what will be checked", "The figures and statements in scope."],
         ["Trace each figure to its source", "Bills, meter readings, payroll and other records."],
@@ -235,8 +235,8 @@ module.exports = ({ S, steps, faq, scopes }) => {
       ])}</div>`,
     }),
     page(1, 0, {
-      title: "Sustainability Communications in the UAE &amp; GCC: Abu Dhabi, Dubai, Sharjah | Albero",
-      desc: "Sustainability communications across the UAE and GCC, including Abu Dhabi, Dubai and Sharjah: where ESG messages appear and the reporting principles that keep them trustworthy.",
+      title: titleOf("Sustainability Communications"),
+      desc: "Where ESG messages appear and the principles that keep them trustworthy. Sustainability communications in Dubai, Abu Dhabi, Sharjah and the GCC.",
       h1: "Sustainability communications across the UAE and GCC",
       rel: ["green-claims-review", "stakeholder-engagement", "esg-reporting", "esg-ratings-questionnaires"],
       answer:
@@ -259,8 +259,8 @@ module.exports = ({ S, steps, faq, scopes }) => {
       ])}</div>`,
     }),
     page(1, 1, {
-      title: "Green Claims Review in the UAE &amp; GCC: Abu Dhabi, Dubai, Sharjah | Albero",
-      desc: "Green claims review across the UAE and GCC, including Abu Dhabi, Dubai and Sharjah: checking environmental claims against ISO 14021 and UAE consumer protection law.",
+      title: titleOf("Green Claims Review"),
+      desc: "Checking environmental claims against ISO 14021 and UAE consumer protection law before they are published. For Dubai, Abu Dhabi, Sharjah and the GCC.",
       h1: "Green claims review across the UAE and GCC",
       rel: ["sustainability-communications", "carbon-footprint-reports", "esg-reporting", "stakeholder-engagement"],
       answer:
@@ -277,7 +277,7 @@ module.exports = ({ S, steps, faq, scopes }) => {
         ["Reword or remove", "Make each claim specific, or take it out."],
         ["Keep the file", "So the evidence is at hand if anyone asks."],
       ])}
-<p class="src">Broad words such as “green”, “eco-friendly” and “sustainable” are hard to back up unless the claim says exactly what is meant.</p>
+<p class="src">ISO 14021 has its own clause on vague or non-specific claims. Broad words such as “green”, “eco-friendly” and “sustainable” are hard to back up unless the claim says exactly what is meant.</p>
 <h2>Common questions</h2><div>${faq([
         [
           "What is greenwashing?",
@@ -290,8 +290,8 @@ module.exports = ({ S, steps, faq, scopes }) => {
       ])}</div>`,
     }),
     page(1, 2, {
-      title: "Stakeholder Engagement in the UAE &amp; GCC: Abu Dhabi, Dubai, Sharjah | Albero",
-      desc: "Stakeholder engagement across the UAE and GCC, including Abu Dhabi, Dubai and Sharjah: who stakeholders are, how it feeds a materiality assessment, and the AA1000 standard.",
+      title: titleOf("Stakeholder Engagement"),
+      desc: "Who stakeholders are, how engagement feeds a materiality assessment, and the AA1000 standard. For Dubai, Abu Dhabi, Sharjah and the GCC.",
       h1: "Stakeholder engagement across the UAE and GCC",
       rel: ["materiality-assessments", "sustainability-communications", "esg-reporting", "green-claims-review"],
       answer:
@@ -300,7 +300,7 @@ module.exports = ({ S, steps, faq, scopes }) => {
       body: `
 <h2>Who stakeholders are</h2><div class="cols3"><div><h3>Inside</h3><p>Employees, owners and the board.</p></div><div><h3>In the value chain</h3><p>Customers, suppliers, lenders and investors.</p></div><div><h3>Around the business</h3><p>Regulators and local communities.</p></div></div>
 <h2>Why it comes with the materiality assessment</h2><p>GRI 3 expects a company to identify and assess its impacts while engaging with relevant stakeholders and experts, and to say in its report whose views informed the process. See ${L("materiality-assessments", "materiality assessments")}.</p>
-<h2>A standard for doing it well</h2><p>The AA1000 Stakeholder Engagement Standard from AccountAbility is a practical framework for planning and running engagement. It rests on the AccountAbility Principles, which include inclusivity, materiality and responsiveness.</p>
+<h2>A standard for doing it well</h2><p>The AA1000 Stakeholder Engagement Standard from AccountAbility is a practical framework for planning and running engagement. It rests on the four AccountAbility Principles: inclusivity, materiality, responsiveness and impact.</p>
 <h2>How it usually runs</h2>${steps([
         ["Map the stakeholders", "Who is affected, and who has influence."],
         ["Choose the method", "Surveys, interviews or workshops, depending on the group."],
