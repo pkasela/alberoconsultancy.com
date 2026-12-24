@@ -10,6 +10,10 @@ const ROOT = path.resolve(__dirname, "../..") + "/",
 // the date the sourced facts were last checked, as shown on the pages and in the sitemap
 const CHECKED = "24 December 2026",
   STAMP = "2026-12-24";
+// Albero's phone number, written once. The call link, the WhatsApp link and the data for search engines all come from it.
+const PHONE = "+971555370611";
+const PHONE_SHOWN = PHONE.replace(/^(\+971)(\d{2})(\d{3})(\d{4})$/, "$1 $2 $3 $4");
+const WHATSAPP = "https://wa.me/" + PHONE.slice(1);
 // Where Albero works: all seven emirates and the wider GCC. The office itself is in Sharjah.
 const EMIRATES = ["Abu Dhabi", "Dubai", "Sharjah", "Ajman", "Umm Al Quwain", "Ras Al Khaimah", "Fujairah"];
 const AREA = EMIRATES.slice(0, -1).join(", ") + " and " + EMIRATES[6];
@@ -198,8 +202,8 @@ ${p.path ? `<meta property="og:url" content="${BASE + p.path}">\n` : ""}<meta pr
 <main id="main">`;
 const band = `<section class="band contact" id="contact"><div class="wrap split">
 <div><h2>Ready when you are</h2><p>Reach out and we’ll respond within one business day.</p>
-<div class="acts"><a class="btn" href="https://wa.me/971555376806" target="_blank" rel="noopener">Chat on WhatsApp</a><a class="btn alt" href="mailto:info@alberoconsultancy.com?subject=Project%20Brief%20%E2%80%94%20Albero">Send a brief</a></div></div>
-<dl><div><dt>Call</dt><dd><a href="tel:+971555376806">+971 55 537 6806</a></dd></div>
+<div class="acts"><a class="btn" href="${WHATSAPP}" target="_blank" rel="noopener">Chat on WhatsApp</a><a class="btn alt" href="mailto:info@alberoconsultancy.com?subject=Project%20Brief%20%E2%80%94%20Albero">Send a brief</a></div></div>
+<dl><div><dt>Call</dt><dd><a href="tel:${PHONE}">${PHONE_SHOWN}</a></dd></div>
 <div><dt>Email</dt><dd><a href="mailto:info@alberoconsultancy.com">info@alberoconsultancy.com</a></dd></div>
 <div><dt>Hours</dt><dd>Mon–Sat, 9:00–18:00 (Gulf Standard Time)</dd></div>
 <div><dt>Serving</dt><dd>All seven emirates: ${AREA}. Also the wider GCC.</dd></div>
@@ -561,9 +565,9 @@ ${LEAD.map((s, i) => `<a class="tag ${i == 2 ? "r " : ""}t${i + 1}" href="${u(s[
       `
 <section class="inner"><div class="wrap"><div class="copy"><div class="bread"><a href="/">Home</a><span>/</span><span>Contact</span></div><h1>Contact Albero</h1><p>We aim to reply within one business day.</p></div><div class="plate p-sky">${art.envelope}</div></div></section>
 <div class="band"><div class="wrap"><div class="ways">
-<a class="row" href="tel:+971555376806"><b>Call</b><span class="big">+971 55 537 6806</span><small>Mon–Sat, 9:00–18:00 (Gulf Standard Time)</small></a>
+<a class="row" href="tel:${PHONE}"><b>Call</b><span class="big">${PHONE_SHOWN}</span><small>Mon–Sat, 9:00–18:00 (Gulf Standard Time)</small></a>
 <a class="row" href="mailto:info@alberoconsultancy.com"><b>Email</b><span class="big">info@alberoconsultancy.com</span><small>We aim to reply within one business day.</small></a>
-<a class="row" href="https://wa.me/971555376806" target="_blank" rel="noopener"><b>WhatsApp</b><span class="big">Chat on WhatsApp</span><small>Quick questions, meeting links, and updates.</small></a>
+<a class="row" href="${WHATSAPP}" target="_blank" rel="noopener"><b>WhatsApp</b><span class="big">Chat on WhatsApp</span><small>Quick questions, meeting links, and updates.</small></a>
 <a class="row" href="https://maps.app.goo.gl/oqKeGGFRvKuiDHdM8" target="_blank" rel="noopener"><b>Office — Sharjah</b><span class="big">SRTIP, Block B/ B51/051 Sharjah</span><small>Open in Maps</small></a>
 <div class="row"><b>Serving</b><span class="big">All seven emirates and the GCC</span><small>${AREA}, and the wider GCC.</small></div>
 <a class="row" href="mailto:info@alberoconsultancy.com?subject=Project%20Brief%20%E2%80%94%20Albero"><b>Project briefs</b><span class="big">Send a brief</span><small>Prefer sending a one‑pager? Email us your brief and we’ll take it from there.</small></a>
@@ -583,7 +587,7 @@ const ORG = {
   url: BASE + "/",
   logo: BASE + "/assets/logo.png",
   image: BASE + "/assets/share.jpg",
-  telephone: "+971555376806",
+  telephone: PHONE,
   email: "info@alberoconsultancy.com",
   address: {
     "@type": "PostalAddress",
@@ -606,7 +610,7 @@ const ORG = {
   ],
   contactPoint: {
     "@type": "ContactPoint",
-    telephone: "+971555376806",
+    telephone: PHONE,
     email: "info@alberoconsultancy.com",
     contactType: "customer service",
     areaServed: "AE",
@@ -748,7 +752,7 @@ write(
 
 > ESG, net zero and sustainable finance consultancy serving all seven emirates of the UAE and the wider GCC, with tax, accounting and business advisory. The office is in Sharjah.
 
-- Phone: +971 55 537 6806
+- Phone: ${PHONE_SHOWN}
 - Email: info@alberoconsultancy.com
 - Serving: all seven emirates (${AREA}) and the wider GCC (${GCC.join(", ")})
 - Office: SRTIP, Block B/ B51/051 Sharjah
