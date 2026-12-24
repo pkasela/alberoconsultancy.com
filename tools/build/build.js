@@ -96,17 +96,39 @@ const S = {
     "Ministerial Decision 244 of 2025",
   ),
 };
-// The header shows the three lead services. "All services" opens a panel that lists every service by group.
-const NAV = [
-  ["esg-reporting", "ESG reporting"],
-  ["net-zero-planning", "Net zero"],
-  ["sustainable-finance", "Sustainable finance"],
+// The order the work happens in. Every menu, list of services and the sitemap follow it, however the lists below are written:
+// plan first, then report, then finance; the reporting cycle from deciding what matters to being rated; listening before telling.
+const ORDER = [
+  "home",
+  "net-zero-planning",
+  "esg-reporting",
+  "sustainable-finance",
+  "materiality-assessments",
+  "carbon-footprint-reports",
+  "climate-risk-disclosure",
+  "assurance-readiness",
+  "esg-ratings-questionnaires",
+  "stakeholder-engagement",
+  "green-claims-review",
+  "sustainability-communications",
+  "tax-advisory",
+  "accounting-compliance",
+  "business-advisory",
+  "contact",
 ];
-const LEAD = [
-  ["esg-reporting", "ESG reporting"],
+const inOrder = (list) => [...list].sort((a, b) => ORDER.indexOf(a[0]) - ORDER.indexOf(b[0]));
+// The header shows Home and the three lead services. "All services" opens a panel that lists every service by group.
+const NAV = inOrder([
+  ["home", "Home"],
   ["net-zero-planning", "Net zero planning"],
+  ["esg-reporting", "ESG reporting"],
   ["sustainable-finance", "Sustainable finance"],
-];
+]);
+const LEAD = inOrder([
+  ["net-zero-planning", "Net zero planning"],
+  ["esg-reporting", "ESG reporting"],
+  ["sustainable-finance", "Sustainable finance"],
+]);
 const groups = () => [
   ["ESG", LEAD],
   ["Reporting", REP],
@@ -135,9 +157,10 @@ ${p.path ? `<link rel="canonical" href="${BASE + p.path}">` : '<meta name="robot
 ${p.path ? `<meta property="og:url" content="${BASE + p.path}">\n` : ""}<meta property="og:image" content="${BASE}/assets/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Albero Consultancy: a tree whose fruit are ESG reporting, net zero planning and sustainable finance">
+<meta property="og:image:alt" content="Albero Consultancy: a tree whose fruit are net zero planning, ESG reporting and sustainable finance">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/albert-sans.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('albero:ecoMode')==='on')document.documentElement.classList.add('eco')}catch(e){}</script>
@@ -149,7 +172,7 @@ ${p.path ? `<meta property="og:url" content="${BASE + p.path}">\n` : ""}<meta pr
 <header class="top"><div class="wrap">
 <a class="brand" href="/"><img class="light" src="/assets/logo.png" width="775" height="440" alt="Albero Consultancy, home"><img class="dark" src="/assets/logo_eco.png" width="775" height="440" alt="Albero Consultancy, home"></a>
 <button class="burger" id="burger" aria-expanded="false" aria-controls="nav">Menu</button>
-<nav id="nav" aria-label="Main">${NAV.map((n) => `<a href="${u(n[0])}"${p.slug == n[0] ? ' aria-current="page"' : ""}>${n[1]}</a>`).join("")}<button class="more" id="more" aria-expanded="false" aria-controls="mega">All services</button>
+<nav id="nav" aria-label="Main">${NAV.map((n) => `<a href="${u(n[0])}"${n[0] == "home" ? ' class="home"' : ""}${p.slug == n[0] ? ' aria-current="page"' : ""}>${n[1]}</a>`).join("")}<button class="more" id="more" aria-expanded="false" aria-controls="mega">All services</button>
 <div class="mega" id="mega">${cols(p)}</div><a class="btn" href="/contact">Contact</a></nav>
 <button class="eco-toggle" id="eco" aria-pressed="false">Eco: Off</button>
 </div></header>
@@ -167,7 +190,7 @@ const foot = (p) => `</main>${p.slug == "contact" ? "" : band}
 <footer><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6C12 2 22 9 36 5S62 2 76 6S92 8 100 4" fill="none" stroke="#c9dc5a" stroke-width="4" vector-effect="non-scaling-stroke"/></svg>
 <div class="wrap"><div><img src="/assets/logo_eco.png" width="775" height="440" alt="Albero Consultancy"><span>© <span id="year">2026</span> Albero. All rights reserved.</span></div>
 ${cols()}
-<div><b>Albero</b><a href="/contact">Contact</a><a href="#" aria-label="Albero on LinkedIn">LinkedIn</a><a href="#" aria-label="Albero on X">X</a><a href="#" aria-label="Albero on Instagram">Instagram</a></div></div></footer>
+<div><b>Albero</b><a href="/">Home</a><a href="/contact">Contact</a><a href="#" aria-label="Albero on LinkedIn">LinkedIn</a><a href="#" aria-label="Albero on X">X</a><a href="#" aria-label="Albero on Instagram">Instagram</a></div></div></footer>
 <script src="/assets/site.js"></script>
 </body></html>`;
 // The fruit marker on the tree is the logo's own mark, drawn softly: a dark ring, a glossy olive core and a teal leaf.
@@ -196,7 +219,7 @@ const faq = (q) =>
 const steps = (l) => `<ol class="steps">${l.map(([b, t]) => `<li><b>${b}</b><span>${t}</span></li>`).join("")}</ol>`;
 const checker = `<div class="check"><label for="fye">When does your 2026 financial year end?<select id="fye">${["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"].map((m, i) => `<option value="${i}"${i == 11 ? " selected" : ""}>End of ${m} 2026</option>`).join("")}</select></label>
 <p>Corporate tax return and payment due by</p><div class="due" id="due" aria-live="polite">30 September 2027</div><p id="per" class="src">For a tax period that ends on 31 December 2026.</p></div>`;
-const ESG = [
+const ESG = inOrder([
   [
     "esg-reporting",
     "ESG reporting",
@@ -218,7 +241,7 @@ const ESG = [
     "finance",
     "p-olive",
   ],
-];
+]);
 const SVC = [
   [
     "tax-advisory",
@@ -236,7 +259,10 @@ const SVC = [
     "Transforming challenges into opportunities with strategies tailored to your vision and long-term growth.",
   ],
 ];
-const { REP, COM, pages: MORE } = require("./services.js")({ S, steps, faq, scopes });
+const SERVICES = require("./services.js")({ S, steps, faq, scopes });
+const REP = inOrder(SERVICES.REP),
+  COM = inOrder(SERVICES.COM),
+  MORE = SERVICES.pages;
 const NAME = Object.fromEntries([...LEAD, ...REP, ...COM, ...SVC].map((s) => [s[0], s[1]]));
 // a leaf growing from a branch line: the marker for the branch services
 const sprig =
@@ -259,8 +285,8 @@ const P = [
   {
     slug: "home",
     path: "/",
-    title: "ESG &amp; Net Zero Consultancy in the UAE &amp; GCC: Abu Dhabi, Dubai, Sharjah | Albero",
-    desc: "Albero Consultancy: ESG reporting, net zero planning and sustainable finance for businesses across the UAE and GCC, including Abu Dhabi, Dubai and Sharjah.",
+    title: "Albero Consultancy",
+    desc: "Albero Consultancy: net zero planning, ESG reporting and sustainable finance for businesses across the UAE and GCC, including Abu Dhabi, Dubai and Sharjah.",
     html: (p) =>
       head(p) +
       `
@@ -269,15 +295,13 @@ const P = [
 <p>We simplify compliance, unlock growth opportunities, and provide strategic solutions tailored to your business.</p>
 <div class="acts"><a class="btn" href="/contact">Start a conversation</a><a class="btn alt" href="#esg">Explore ESG services</a></div>${WHERE}</div>
 <div class="scene">${scene}
-<a class="tag t1" href="/esg-reporting">${fruitSvg(1)}<span>ESG reporting</span></a>
-<a class="tag t2" href="/net-zero-planning">${fruitSvg(2)}<span>Net zero planning</span></a>
-<a class="tag r t3" href="/sustainable-finance">${fruitSvg(3)}<span>Sustainable finance</span></a></div>
+${LEAD.map((s, i) => `<a class="tag ${i == 2 ? "r " : ""}t${i + 1}" href="${u(s[0])}">${fruitSvg(i + 1)}<span>${s[1]}</span></a>`).join("\n")}</div>
 <nav class="rootnav" aria-label="Tax, accounting and advisory">${SVC.map((s) => `<a href="${u(s[0])}">${s[1]}</a>`).join("")}</nav>
 </div></section>
-<section class="band" id="esg"><div class="wrap"><div class="head"><h2>ESG reporting, net zero planning and sustainable finance</h2><p class="lead">Driving sustainable practices and responsible growth to align your business with global ESG standards.</p></div>
+<section class="band" id="esg"><div class="wrap"><div class="head"><h2>Net zero planning, ESG reporting and sustainable finance</h2><p class="lead">Driving sustainable practices and responsible growth to align your business with global ESG standards.</p></div>
 <div class="trio">${ESG.map((s) => `<a class="panel ${s[4]}" href="${u(s[0])}">${art[s[3]]}<h3>${s[1]}</h3><p>${s[2]}</p><span>Read more</span></a>`).join("")}</div></div></section>
 <section class="band tint" id="more-esg"><div class="wrap"><div class="head"><h2>Reporting and communications services</h2><p class="lead">The work that goes into an ESG report, and the work of telling people about it.</p></div>
-<div class="branches">${branch("Reporting", "Measuring, assessing and getting ready to be checked.", REP)}${branch("Communications", "Saying it clearly, and only what can be backed up.", COM)}</div></div></section>
+<div class="branches">${branch("Reporting", "In the order the work happens: deciding what matters, measuring it, then getting it checked and rated.", REP)}${branch("Communications", "Listening first, then saying it clearly, and only what can be backed up.", COM)}</div></div></section>
 <section class="band deep"><div class="wrap">${scopes("<h2>A carbon footprint is counted in three scopes</h2><p>Most ESG reports and net zero plans start by measuring emissions. The Greenhouse Gas Protocol sorts them into three groups.</p>")}</div></section>
 <section class="band" id="services"><div class="wrap"><div class="head"><h2>Tax, accounting and business advisory</h2></div>
 <div class="svc">${SVC.map((s) => `<a href="${u(s[0])}"><h3>${s[1]}</h3><p>${s[2]}</p><span>Read more</span></a>`).join("")}</div></div></section>
@@ -293,12 +317,12 @@ const P = [
 <section class="band"><div class="wrap split" style="align-items:start"><div><h2>Questions businesses ask</h2><p class="lead">Short answers, each with its source.</p></div><div style="gap:0">${faq(
         [
           [
-            "What is an ESG report?",
-            `A report on how a company performs on environmental, social and governance matters. Two widely used sets of standards are the GRI Standards and IFRS S1 and S2. Sources: ${S.gri}, ${S.ifrs}.`,
-          ],
-          [
             "What does net zero mean?",
             `Cutting greenhouse gas emissions as far as possible and balancing what remains with removals. The UAE’s national target year is 2050. Sources: ${S.ipcc}, ${S.nz}.`,
+          ],
+          [
+            "What is an ESG report?",
+            `A report on how a company performs on environmental, social and governance matters. Two widely used sets of standards are the GRI Standards and IFRS S1 and S2. Sources: ${S.gri}, ${S.ifrs}.`,
           ],
           [
             "What is sustainable finance?",
@@ -530,6 +554,7 @@ const P = [
   },
 ];
 P.splice(4, 0, ...MORE);
+P.sort((a, b) => ORDER.indexOf(a.slug) - ORDER.indexOf(b.slug));
 
 // Structured data for search engines and AI tools. Every value repeats something a visitor can read on the site.
 const ORG = {
@@ -573,6 +598,7 @@ const SITE = {
   "@type": "WebSite",
   "@id": BASE + "/#site",
   name: "Albero Consultancy",
+  alternateName: "Albero",
   url: BASE + "/",
   publisher: { "@id": ORG["@id"] },
 };

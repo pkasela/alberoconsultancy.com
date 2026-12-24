@@ -1220,8 +1220,9 @@ select {
     padding-block: 12px;
     border-top: 1px solid var(--line);
   }
+  /* in the phone menu, Home stays as the first row; the lead services are listed in the groups below it */
   .more,
-  .js .top nav > a:not(.btn) {
+  .js .top nav > a:not(.btn):not(.home) {
     display: none;
   }
   .mega {

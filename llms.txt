@@ -10,23 +10,23 @@
 
 ## ESG services
 
-- [ESG reporting](https://alberoconsultancy.com/esg-reporting): Reports that set out your environmental, social and governance performance.
 - [Net zero planning](https://alberoconsultancy.com/net-zero-planning): A measured starting point, clear targets and a plan to reach them.
+- [ESG reporting](https://alberoconsultancy.com/esg-reporting): Reports that set out your environmental, social and governance performance.
 - [Sustainable finance](https://alberoconsultancy.com/sustainable-finance): Funding tied to environmental and social outcomes, such as green loans and bonds.
 
 ## Reporting services
 
-- [Carbon footprint reports](https://alberoconsultancy.com/carbon-footprint-reports): Your greenhouse gas emissions, counted across the three scopes.
 - [Materiality assessments](https://alberoconsultancy.com/materiality-assessments): Finding the sustainability topics that matter most to your business and the people around it.
-- [ESG ratings and questionnaires](https://alberoconsultancy.com/esg-ratings-questionnaires): Answers and evidence for CDP, EcoVadis and the ESG questionnaires customers send.
+- [Carbon footprint reports](https://alberoconsultancy.com/carbon-footprint-reports): Your greenhouse gas emissions, counted across the three scopes.
 - [Climate risk disclosure](https://alberoconsultancy.com/climate-risk-disclosure): How climate change could affect your finances, set out the way IFRS S2 asks.
 - [Assurance readiness](https://alberoconsultancy.com/assurance-readiness): Getting ESG figures and records ready for an independent check.
+- [ESG ratings and questionnaires](https://alberoconsultancy.com/esg-ratings-questionnaires): Answers and evidence for CDP, EcoVadis and the ESG questionnaires customers send.
 
 ## Communications services
 
-- [Sustainability communications](https://alberoconsultancy.com/sustainability-communications): Turning ESG results into clear pages, summaries and updates.
-- [Green claims review](https://alberoconsultancy.com/green-claims-review): Checking environmental claims before they are published, so each one can be backed up.
 - [Stakeholder engagement](https://alberoconsultancy.com/stakeholder-engagement): Asking employees, customers, suppliers and lenders what matters to them. It also feeds the materiality assessment.
+- [Green claims review](https://alberoconsultancy.com/green-claims-review): Checking environmental claims before they are published, so each one can be backed up.
+- [Sustainability communications](https://alberoconsultancy.com/sustainability-communications): Turning ESG results into clear pages, summaries and updates.
 
 ## Tax, accounting and advisory
 
