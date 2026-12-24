@@ -61,9 +61,9 @@ module.exports = ({ S, steps, faq, scopes }) => {
   };
   const pages = [
     page(0, 0, {
-      title: "Carbon Footprint Reports in the UAE: Abu Dhabi, Dubai, Sharjah | Albero",
-      desc: "Carbon footprint reports in Abu Dhabi, Dubai, Sharjah and across the UAE: what a footprint measures, the three emission scopes and what the report contains.",
-      h1: "Carbon footprint reports across the UAE",
+      title: "Carbon Footprint Reports in the UAE &amp; GCC: Abu Dhabi, Dubai, Sharjah | Albero",
+      desc: "Carbon footprint reports across the UAE and GCC, including Abu Dhabi, Dubai and Sharjah: what a footprint measures, the three emission scopes and what the report contains.",
+      h1: "Carbon footprint reports across the UAE and GCC",
       rel: [
         "net-zero-planning",
         "esg-reporting",
@@ -98,9 +98,9 @@ module.exports = ({ S, steps, faq, scopes }) => {
       ])}</div>`,
     }),
     page(0, 1, {
-      title: "Materiality Assessments in the UAE: Abu Dhabi, Dubai, Sharjah | Albero",
-      desc: "Materiality assessments in Abu Dhabi, Dubai, Sharjah and across the UAE: how a company finds the sustainability topics to manage and report, following GRI 3.",
-      h1: "Materiality assessments across the UAE",
+      title: "Materiality Assessments in the UAE &amp; GCC: Abu Dhabi, Dubai, Sharjah | Albero",
+      desc: "Materiality assessments across the UAE and GCC, including Abu Dhabi, Dubai and Sharjah: how a company finds the sustainability topics to manage and report, following GRI 3.",
+      h1: "Materiality assessments across the UAE and GCC",
       rel: [
         "stakeholder-engagement",
         "esg-reporting",
@@ -134,9 +134,9 @@ module.exports = ({ S, steps, faq, scopes }) => {
       ])}</div>`,
     }),
     page(0, 2, {
-      title: "ESG Ratings &amp; Questionnaires in the UAE: Abu Dhabi, Dubai, Sharjah | Albero",
-      desc: "ESG ratings and questionnaires in Abu Dhabi, Dubai, Sharjah and across the UAE: how CDP and EcoVadis score a company, and what preparing an answer involves.",
-      h1: "ESG ratings and questionnaires across the UAE",
+      title: "ESG Ratings &amp; Questionnaires in the UAE &amp; GCC: Abu Dhabi, Dubai, Sharjah | Albero",
+      desc: "ESG ratings and questionnaires across the UAE and GCC, including Abu Dhabi, Dubai and Sharjah: how CDP and EcoVadis score a company, and what preparing an answer involves.",
+      h1: "ESG ratings and questionnaires across the UAE and GCC",
       rel: [
         "esg-reporting",
         "carbon-footprint-reports",
@@ -170,9 +170,9 @@ module.exports = ({ S, steps, faq, scopes }) => {
       ])}</div>`,
     }),
     page(0, 3, {
-      title: "Climate Risk Disclosure (IFRS S2) in the UAE: Abu Dhabi, Dubai, Sharjah | Albero",
-      desc: "Climate risk disclosure in Abu Dhabi, Dubai, Sharjah and across the UAE: the four parts of IFRS S2, and physical and transition risks.",
-      h1: "Climate risk disclosure across the UAE",
+      title: "Climate Risk Disclosure (IFRS S2) in the UAE &amp; GCC: Abu Dhabi, Dubai, Sharjah | Albero",
+      desc: "Climate risk disclosure across the UAE and GCC, including Abu Dhabi, Dubai and Sharjah: the four parts of IFRS S2, and physical and transition risks.",
+      h1: "Climate risk disclosure across the UAE and GCC",
       rel: [
         "carbon-footprint-reports",
         "esg-reporting",
@@ -200,9 +200,9 @@ module.exports = ({ S, steps, faq, scopes }) => {
       ])}</div>`,
     }),
     page(0, 4, {
-      title: "ESG Assurance Readiness in the UAE: Abu Dhabi, Dubai, Sharjah | Albero",
-      desc: "Assurance readiness in Abu Dhabi, Dubai, Sharjah and across the UAE: what sustainability assurance is, the ISSA 5000 standard, and how to prepare for it.",
-      h1: "Assurance readiness across the UAE",
+      title: "ESG Assurance Readiness in the UAE &amp; GCC: Abu Dhabi, Dubai, Sharjah | Albero",
+      desc: "Assurance readiness across the UAE and GCC, including Abu Dhabi, Dubai and Sharjah: what sustainability assurance is, the ISSA 5000 standard, and how to prepare for it.",
+      h1: "Assurance readiness across the UAE and GCC",
       rel: [
         "esg-reporting",
         "carbon-footprint-reports",
@@ -235,9 +235,9 @@ module.exports = ({ S, steps, faq, scopes }) => {
       ])}</div>`,
     }),
     page(1, 0, {
-      title: "Sustainability Communications in the UAE: Abu Dhabi, Dubai, Sharjah | Albero",
-      desc: "Sustainability communications in Abu Dhabi, Dubai, Sharjah and across the UAE: where ESG messages appear and the reporting principles that keep them trustworthy.",
-      h1: "Sustainability communications across the UAE",
+      title: "Sustainability Communications in the UAE &amp; GCC: Abu Dhabi, Dubai, Sharjah | Albero",
+      desc: "Sustainability communications across the UAE and GCC, including Abu Dhabi, Dubai and Sharjah: where ESG messages appear and the reporting principles that keep them trustworthy.",
+      h1: "Sustainability communications across the UAE and GCC",
       rel: ["green-claims-review", "stakeholder-engagement", "esg-reporting", "esg-ratings-questionnaires"],
       answer:
         "Sustainability communications is how a company tells customers, staff, lenders and the public what it is doing on sustainability, in words they can follow. It draws on the same facts as the ESG report and has to agree with it.",
@@ -259,9 +259,9 @@ module.exports = ({ S, steps, faq, scopes }) => {
       ])}</div>`,
     }),
     page(1, 1, {
-      title: "Green Claims Review in the UAE: Abu Dhabi, Dubai, Sharjah | Albero",
-      desc: "Green claims review in Abu Dhabi, Dubai, Sharjah and across the UAE: checking environmental claims against ISO 14021 and UAE consumer protection law.",
-      h1: "Green claims review across the UAE",
+      title: "Green Claims Review in the UAE &amp; GCC: Abu Dhabi, Dubai, Sharjah | Albero",
+      desc: "Green claims review across the UAE and GCC, including Abu Dhabi, Dubai and Sharjah: checking environmental claims against ISO 14021 and UAE consumer protection law.",
+      h1: "Green claims review across the UAE and GCC",
       rel: ["sustainability-communications", "carbon-footprint-reports", "esg-reporting", "stakeholder-engagement"],
       answer:
         "A green claims review checks the environmental statements a company makes about itself, its products or its services before they are published. The aim is that each claim is true, clear and backed by evidence, so that it cannot fairly be called greenwashing.",
@@ -290,9 +290,9 @@ module.exports = ({ S, steps, faq, scopes }) => {
       ])}</div>`,
     }),
     page(1, 2, {
-      title: "Stakeholder Engagement in the UAE: Abu Dhabi, Dubai, Sharjah | Albero",
-      desc: "Stakeholder engagement in Abu Dhabi, Dubai, Sharjah and across the UAE: who stakeholders are, how it feeds a materiality assessment, and the AA1000 standard.",
-      h1: "Stakeholder engagement across the UAE",
+      title: "Stakeholder Engagement in the UAE &amp; GCC: Abu Dhabi, Dubai, Sharjah | Albero",
+      desc: "Stakeholder engagement across the UAE and GCC, including Abu Dhabi, Dubai and Sharjah: who stakeholders are, how it feeds a materiality assessment, and the AA1000 standard.",
+      h1: "Stakeholder engagement across the UAE and GCC",
       rel: ["materiality-assessments", "sustainability-communications", "esg-reporting", "green-claims-review"],
       answer:
         "Stakeholder engagement means asking the people a company affects, and the people who affect it, what matters to them, and then acting on what they say. It is one of the main inputs to a materiality assessment.",

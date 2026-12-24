@@ -10,12 +10,14 @@ const ROOT = path.resolve(__dirname, "../..") + "/",
 // the date the sourced facts were last checked, as shown on the pages and in the sitemap
 const CHECKED = "24 December 2026",
   STAMP = "2026-12-24";
-// Where Albero works: all seven emirates. The office itself is in Sharjah.
+// Where Albero works: all seven emirates and the wider GCC. The office itself is in Sharjah.
 const EMIRATES = ["Abu Dhabi", "Dubai", "Sharjah", "Ajman", "Umm Al Quwain", "Ras Al Khaimah", "Fujairah"];
 const AREA = EMIRATES.slice(0, -1).join(", ") + " and " + EMIRATES[6];
+// the other five members of the Gulf Cooperation Council
+const GCC = ["Bahrain", "Kuwait", "Oman", "Qatar", "Saudi Arabia"];
 // the line under the buttons at the top of each page: a small pin and one sentence
 const WHERE =
-  '<p class="where"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 22s7-7.2 7-12.2A7 7 0 0 0 5 9.8C5 14.8 12 22 12 22Z" fill="currentColor"/><circle cx="12" cy="9.6" r="2.6" fill="#fff"/></svg><span>Serving all seven emirates, including Abu Dhabi, Dubai and Sharjah.</span></p>';
+  '<p class="where"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 22s7-7.2 7-12.2A7 7 0 0 0 5 9.8C5 14.8 12 22 12 22Z" fill="currentColor"/><circle cx="12" cy="9.6" r="2.6" fill="#fff"/></svg><span>Serving Abu Dhabi, Dubai, Sharjah, the other emirates and the wider GCC.</span></p>';
 // the address of a page: the homepage is "/", every other page is its slug with no ".html"
 const u = (slug) => (slug == "home" ? "/" : "/" + slug);
 const a = (url, t) => `<a href="${url}" target="_blank" rel="noopener">${t}</a>`;
@@ -158,7 +160,7 @@ const band = `<section class="band contact" id="contact"><div class="wrap split"
 <dl><div><dt>Call</dt><dd><a href="tel:+971555376806">+971 55 537 6806</a></dd></div>
 <div><dt>Email</dt><dd><a href="mailto:info@alberoconsultancy.com">info@alberoconsultancy.com</a></dd></div>
 <div><dt>Hours</dt><dd>Mon–Sat, 9:00–18:00 (Gulf Standard Time)</dd></div>
-<div><dt>Serving</dt><dd>All seven emirates: ${AREA}</dd></div>
+<div><dt>Serving</dt><dd>All seven emirates: ${AREA}. Also the wider GCC.</dd></div>
 <div><dt>Office</dt><dd>SRTIP, Block B/ B51/051 Sharjah<br><a href="https://maps.app.goo.gl/oqKeGGFRvKuiDHdM8" target="_blank" rel="noopener">Open in Maps</a></dd></div></dl>
 </div></section>`;
 const foot = (p) => `</main>${p.slug == "contact" ? "" : band}
@@ -257,13 +259,13 @@ const P = [
   {
     slug: "home",
     path: "/",
-    title: "ESG &amp; Net Zero Consultancy in the UAE: Abu Dhabi, Dubai, Sharjah | Albero",
-    desc: "Albero Consultancy: ESG reporting, net zero planning and sustainable finance for businesses in Abu Dhabi, Dubai, Sharjah and all the emirates, with tax and accounting.",
+    title: "ESG &amp; Net Zero Consultancy in the UAE &amp; GCC: Abu Dhabi, Dubai, Sharjah | Albero",
+    desc: "Albero Consultancy: ESG reporting, net zero planning and sustainable finance for businesses across the UAE and GCC, including Abu Dhabi, Dubai and Sharjah.",
     html: (p) =>
       head(p) +
       `
 <section class="hero"><div class="sun"></div><div class="wrap">
-<div class="copy"><h1>Empowering Enterprises for Tomorrow<small>ESG, net zero and sustainable finance consultancy across the UAE</small></h1>
+<div class="copy"><h1>Empowering Enterprises for Tomorrow<small>ESG, net zero and sustainable finance consultancy across the UAE and GCC</small></h1>
 <p>We simplify compliance, unlock growth opportunities, and provide strategic solutions tailored to your business.</p>
 <div class="acts"><a class="btn" href="/contact">Start a conversation</a><a class="btn alt" href="#esg">Explore ESG services</a></div>${WHERE}</div>
 <div class="scene">${scene}
@@ -302,7 +304,10 @@ const P = [
             "What is sustainable finance?",
             `Funding that takes environmental and social outcomes into account. A green bond, for example, is a bond whose proceeds go only to eligible green projects. Source: ${S.gbp}.`,
           ],
-          ["Which emirates does Albero work in?", `All seven: ${AREA}. The office is in Sharjah.`],
+          [
+            "Where does Albero work?",
+            `In all seven emirates: ${AREA}. Albero also works across the wider GCC, the Gulf Cooperation Council, whose other members are ${GCC.slice(0, -1).join(", ")} and ${GCC[4]}. The office is in Sharjah.`,
+          ],
           [
             "How quickly does Albero reply?",
             "We aim to reply within one business day. The office is open Monday to Saturday, 9:00 to 18:00 Gulf Standard Time.",
@@ -327,9 +332,9 @@ const P = [
     path: "/esg-reporting",
     crumb: "ESG reporting",
     art: "report",
-    title: "ESG Reporting in the UAE: Abu Dhabi, Dubai, Sharjah | Albero",
-    desc: "ESG reporting in Abu Dhabi, Dubai, Sharjah and across the UAE: what an ESG report covers, the GRI and IFRS standards, and the UAE climate law.",
-    h1: "ESG reporting across the UAE",
+    title: "ESG Reporting in the UAE &amp; GCC: Abu Dhabi, Dubai, Sharjah | Albero",
+    desc: "ESG reporting across the UAE and GCC, including Abu Dhabi, Dubai and Sharjah: what an ESG report covers, the GRI and IFRS standards, and the UAE climate law.",
+    h1: "ESG reporting across the UAE and GCC",
     lead: ESG[0][2],
     answer:
       "An ESG report sets out how a company performs on environmental, social and governance matters. Two widely used sets of standards are the GRI Standards and the IFRS Sustainability Disclosure Standards, IFRS S1 and S2.",
@@ -377,9 +382,9 @@ const P = [
     crumb: "Net zero planning",
     art: "pathway",
     plate: "p-deep",
-    title: "Net Zero &amp; ESG Planning in the UAE: Abu Dhabi, Dubai, Sharjah | Albero",
-    desc: "ESG and net zero planning in Abu Dhabi, Dubai, Sharjah and across the UAE: what net zero means, the three emission scopes and what a plan contains.",
-    h1: "Net zero and ESG planning across the UAE",
+    title: "Net Zero &amp; ESG Planning in the UAE &amp; GCC: Abu Dhabi, Dubai, Sharjah | Albero",
+    desc: "ESG and net zero planning across the UAE and GCC, including Abu Dhabi, Dubai and Sharjah: what net zero means, the three emission scopes and what a plan contains.",
+    h1: "Net zero and ESG planning across the UAE and GCC",
     lead: ESG[1][2],
     answer:
       "Net zero means cutting greenhouse gas emissions as far as possible and balancing what remains with removals. The UAE has set 2050 as its national target year.",
@@ -421,9 +426,9 @@ const P = [
     crumb: "Sustainable finance",
     art: "finance",
     plate: "p-olive",
-    title: "Sustainable Finance Advisory in the UAE: Abu Dhabi, Dubai, Sharjah | Albero",
-    desc: "Sustainable finance in Abu Dhabi, Dubai, Sharjah and across the UAE: green bonds and loans, sustainability-linked finance and what lenders look for.",
-    h1: "Sustainable finance across the UAE",
+    title: "Sustainable Finance Advisory in the UAE &amp; GCC: Abu Dhabi, Dubai, Sharjah | Albero",
+    desc: "Sustainable finance across the UAE and GCC, including Abu Dhabi, Dubai and Sharjah: green bonds and loans, sustainability-linked finance and what lenders look for.",
+    h1: "Sustainable finance across the UAE and GCC",
     lead: ESG[2][2],
     answer:
       "Sustainable finance is funding that takes environmental and social outcomes into account. It comes in two main forms: money raised for specific green projects, and loans or bonds whose terms depend on the borrower’s sustainability results.",
@@ -449,9 +454,9 @@ const P = [
     path: "/tax-advisory",
     crumb: "Tax Advisory",
     art: "calendar",
-    title: "Tax Advisory in the UAE: Abu Dhabi, Dubai, Sharjah | Albero",
-    desc: "Tax advisory in Abu Dhabi, Dubai, Sharjah and across the UAE, with a plain guide to corporate tax and VAT: rates, thresholds, deadlines and sources.",
-    h1: "Tax advisory across the UAE",
+    title: "Tax Advisory in the UAE &amp; GCC: Abu Dhabi, Dubai, Sharjah | Albero",
+    desc: "Tax advisory across the UAE and GCC, including Abu Dhabi, Dubai and Sharjah, with a plain guide to UAE corporate tax and VAT: rates, thresholds, deadlines and sources.",
+    h1: "Tax advisory across the UAE and GCC",
     lead: SVC[0][2],
     answer:
       "The UAE taxes business income above AED 375,000 at 9%, and income up to that amount at 0%. The return and payment are due within nine months of the end of the tax period.",
@@ -466,9 +471,9 @@ const P = [
     path: "/accounting-compliance",
     crumb: "Accounting &amp; Compliance",
     art: "ledger",
-    title: "Accounting &amp; Compliance in the UAE: Abu Dhabi, Dubai, Sharjah | Albero",
-    desc: "Accounting and compliance in Abu Dhabi, Dubai, Sharjah and across the UAE, with the e-invoicing dates for 2026 and 2027 and their official source.",
-    h1: "Accounting and compliance across the UAE",
+    title: "Accounting &amp; Compliance in the UAE &amp; GCC: Abu Dhabi, Dubai, Sharjah | Albero",
+    desc: "Accounting and compliance across the UAE and GCC, including Abu Dhabi, Dubai and Sharjah, with the UAE e-invoicing dates for 2026 and 2027 and their official source.",
+    h1: "Accounting and compliance across the UAE and GCC",
     lead: SVC[1][2],
     answer:
       "The UAE’s e-invoicing system starts in 2027. Businesses in scope with revenue of AED 50 million or more begin on 1 January 2027, and the rest on 1 July 2027.",
@@ -491,9 +496,9 @@ const P = [
     path: "/business-advisory",
     crumb: "Business Advisory",
     art: "compass",
-    title: "Business Advisory in the UAE: Abu Dhabi, Dubai, Sharjah | Albero",
-    desc: "Business advisory in Abu Dhabi, Dubai, Sharjah and across the UAE: what advisory work covers and the questions to settle before you start.",
-    h1: "Business advisory across the UAE",
+    title: "Business Advisory in the UAE &amp; GCC: Abu Dhabi, Dubai, Sharjah | Albero",
+    desc: "Business advisory across the UAE and GCC, including Abu Dhabi, Dubai and Sharjah: what advisory work covers and the questions to settle before you start.",
+    h1: "Business advisory across the UAE and GCC",
     lead: SVC[2][2],
     answer:
       "Business advisory is outside advice on the decisions that shape a company, such as planning, funding and growth.",
@@ -506,8 +511,8 @@ const P = [
     slug: "contact",
     path: "/contact",
     crumb: "Contact",
-    title: "Contact Albero Consultancy | Sharjah Office, Serving All the UAE",
-    desc: "Call, email or WhatsApp Albero Consultancy. Office at SRTIP, Sharjah, serving Abu Dhabi, Dubai and all the emirates. Open Monday to Saturday, 9:00 to 18:00.",
+    title: "Contact Albero Consultancy | Sharjah Office, Serving the UAE &amp; GCC",
+    desc: "Call, email or WhatsApp Albero Consultancy. Office at SRTIP, Sharjah, serving Abu Dhabi, Dubai, all the emirates and the GCC. Open Monday to Saturday, 9:00 to 18:00.",
     html: (p) =>
       head(p) +
       `
@@ -517,7 +522,7 @@ const P = [
 <a class="row" href="mailto:info@alberoconsultancy.com"><b>Email</b><span class="big">info@alberoconsultancy.com</span><small>We aim to reply within one business day.</small></a>
 <a class="row" href="https://wa.me/971555376806" target="_blank" rel="noopener"><b>WhatsApp</b><span class="big">Chat on WhatsApp</span><small>Quick questions, meeting links, and updates.</small></a>
 <a class="row" href="https://maps.app.goo.gl/oqKeGGFRvKuiDHdM8" target="_blank" rel="noopener"><b>Office — Sharjah</b><span class="big">SRTIP, Block B/ B51/051 Sharjah</span><small>Open in Maps</small></a>
-<div class="row"><b>Serving</b><span class="big">All seven emirates</span><small>${AREA}.</small></div>
+<div class="row"><b>Serving</b><span class="big">All seven emirates and the GCC</span><small>${AREA}, and the wider GCC.</small></div>
 <a class="row" href="mailto:info@alberoconsultancy.com?subject=Project%20Brief%20%E2%80%94%20Albero"><b>Project briefs</b><span class="big">Send a brief</span><small>Prefer sending a one‑pager? Email us your brief and we’ll take it from there.</small></a>
 <div class="row"><b>Social</b><span class="soc"><a href="#" aria-label="Albero on LinkedIn">LinkedIn</a><a href="#" aria-label="Albero on X">X</a><a href="#" aria-label="Albero on Instagram">Instagram</a></span><small></small></div>
 </div></div></div>` +
@@ -552,6 +557,8 @@ const ORG = {
   areaServed: [
     { "@type": "Country", name: "United Arab Emirates" },
     ...EMIRATES.map((name) => ({ "@type": "AdministrativeArea", name })),
+    { "@type": "Place", name: "Gulf Cooperation Council (GCC)" },
+    ...GCC.map((name) => ({ "@type": "Country", name })),
   ],
   contactPoint: {
     "@type": "ContactPoint",
@@ -694,11 +701,11 @@ write(
   "llms.txt",
   `# Albero Consultancy
 
-> ESG, net zero and sustainable finance consultancy serving all seven emirates of the UAE, with tax, accounting and business advisory. The office is in Sharjah.
+> ESG, net zero and sustainable finance consultancy serving all seven emirates of the UAE and the wider GCC, with tax, accounting and business advisory. The office is in Sharjah.
 
 - Phone: +971 55 537 6806
 - Email: info@alberoconsultancy.com
-- Serving: all seven emirates (${AREA})
+- Serving: all seven emirates (${AREA}) and the wider GCC (${GCC.join(", ")})
 - Office: SRTIP, Block B/ B51/051 Sharjah
 - Hours: Mon–Sat, 9:00–18:00 (Gulf Standard Time)
 
