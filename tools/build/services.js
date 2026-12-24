@@ -85,7 +85,7 @@ module.exports = ({ S, steps, faq, scopes, titleOf }) => {
         ["Repeat each year", "So progress can be measured against the base year."],
       ])}
 <h2>Where the footprint leads</h2><p>It is the baseline for a ${L("net-zero-planning", "net zero plan")}, a section of the ${L("esg-reporting", "ESG report")} and the source of the emissions figures in a ${L("climate-risk-disclosure", "climate risk disclosure")}.</p>
-<p>In the UAE, emission sources that the Ministry of Climate Change and Environment designates must measure and report their greenhouse gas emissions under Federal Decree-Law No. 11 of 2024.</p>
+<p>In the UAE, emission sources designated by the Ministry of Climate Change and Environment and the competent authority in each emirate must measure and report their greenhouse gas emissions under Federal Decree-Law No. 11 of 2024.</p>
 <h2>Common questions</h2><div>${faq([
         [
           "Do we have to count Scope 3?",

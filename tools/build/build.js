@@ -55,6 +55,11 @@ const S = {
   ipcc: a("https://www.ipcc.ch/sr15/chapter/glossary/", "IPCC glossary"),
   ar6: a("https://www.ipcc.ch/report/ar6/syr/downloads/report/IPCC_AR6_SYR_Annex-I.pdf", "IPCC AR6 glossary"),
   law: a("https://uaelegislation.gov.ae/en/legislations/2558", "UAE Legislation"),
+  adx: a("https://www.adx.ae/about-adx/sustainability/overview", "Abu Dhabi Securities Exchange"),
+  adgm: a(
+    "https://www.adgm.com/operating-in-adgm/obligations-of-adgm-registered-entities/esg-disclosures-framework",
+    "ADGM",
+  ),
   sfwg: a(
     "https://rulebook.centralbank.ae/en/rulebook/principles-sustainability-related-disclosures",
     "Central Bank of the UAE Rulebook",
@@ -568,7 +573,7 @@ ${LEAD.map((s, i) => `<a class="tag ${i == 2 ? "r " : ""}t${i + 1}" href="${u(s[
     lead: leadOf("esg-reporting"),
     answer:
       "An ESG report sets out how a company performs on environmental, social and governance matters. Two widely used sets of standards are the GRI Standards and the IFRS Sustainability Disclosure Standards, IFRS S1 and S2.",
-    sources: [S.gri, S.ifrs, S.ghg, S.law, S.sfwg],
+    sources: [S.gri, S.ifrs, S.ghg, S.law, S.sfwg, S.adx, S.adgm],
     body: `
 <h2>What an ESG report covers</h2><div class="cols3"><div><h3>Environmental</h3><p>Emissions, energy, water and waste.</p></div><div><h3>Social</h3><p>Workforce, health and safety, and community.</p></div><div><h3>Governance</h3><p>Board oversight, ethics and risk management.</p></div></div>
 <p class="src">Typical topics. Each company reports on the ones that matter most to it.</p>
@@ -577,8 +582,9 @@ ${LEAD.map((s, i) => `<a class="tag ${i == 2 ? "r " : ""}t${i + 1}" href="${u(s[
 <h3>IFRS S1 and S2</h3><p>Issued on 26 June 2023 and effective for annual periods beginning on or after 1 January 2024. S1 sets general requirements for sustainability-related financial information, and S2 covers climate. Whether they are mandatory depends on each country’s rules.</p>
 <h3>GHG Protocol</h3><p>The usual method for counting emissions, in <a href="/net-zero-planning#scopes">three scopes</a>.</p>
 <h2>UAE rules to know</h2>
-<ul><li>Federal Decree-Law No. 11 of 2024 on the Reduction of Climate Change Effects took effect on 30 May 2025. It applies to emission sources in the UAE, including free zones. Sources that the Ministry of Climate Change and Environment designates must measure their greenhouse gas emissions, report them regularly and keep the records for five years.</li>
-<li>Fines under the law range from AED 50,000 to AED 2 million.</li>
+<ul><li>Federal Decree-Law No. 11 of 2024 on the Reduction of Climate Change Effects took effect on 30 May 2025. It applies to emission sources in the UAE, including free zones. Sources designated by the Ministry of Climate Change and Environment and the competent authority in each emirate must measure their greenhouse gas emissions, report them regularly and keep the records for five years.</li>
+<li>Fines under the law range from AED 50,000 to AED 2 million. The law gave existing sources a period to bring themselves into line, and a Cabinet resolution in 2026 extended it.</li>
+<li>Companies listed on the Abu Dhabi Securities Exchange or the Dubai Financial Market must publish a sustainability report each year, under the governance rules of the Capital Market Authority.</li>
 <li>For reporting entities overseen by UAE financial regulators, the UAE Sustainable Finance Working Group issued Principles for Sustainability-related Disclosures in June 2024.</li></ul>
 <h2>How a report usually comes together</h2>${steps([
       ["Choose the topics that matter", "The issues where the company has its biggest impacts and risks."],
@@ -590,7 +596,7 @@ ${LEAD.map((s, i) => `<a class="tag ${i == 2 ? "r " : ""}t${i + 1}" href="${u(s[
 <h2>Common questions</h2><div>${faq([
       [
         "Is an ESG report mandatory in the UAE?",
-        "It depends on the business. The climate law requires designated emission sources to measure and report emissions, and reporting entities in the financial sector have their own disclosure principles. Check which rules apply to you.",
+        "It depends on the business. Companies listed on ADX or DFM must publish a sustainability report every year. Larger companies registered in ADGM must make ESG disclosures or explain why not. The climate law requires designated emission sources to measure and report emissions, and reporting entities in the financial sector have their own disclosure principles. Check which rules apply to you.",
       ],
       [
         "How do GRI and IFRS S1 and S2 differ?",
@@ -631,7 +637,7 @@ ${LEAD.map((s, i) => `<a class="tag ${i == 2 ? "r " : ""}t${i + 1}" href="${u(s[
 <p>A net zero plan is often one part of a wider ESG plan, which sets goals for social and governance topics in the same way: a starting point, a target and a date.</p>
 <h2>The UAE context</h2>
 <ul><li>The UAE has committed to net zero emissions by 2050 and published a national pathway to reach it.</li>
-<li>The climate law, Federal Decree-Law No. 11 of 2024, took effect on 30 May 2025. It asks emission sources to cut emissions by one or more listed means, starting with better energy efficiency and clean energy.</li></ul>
+<li>The climate law, Federal Decree-Law No. 11 of 2024, took effect on 30 May 2025. It requires emission sources to help cut emissions by one or more listed means, starting with better energy efficiency and clean energy.</li></ul>
 <h2>Common questions</h2><div>${faq([
       [
         "Is net zero the same as carbon neutral?",
@@ -668,7 +674,7 @@ ${LEAD.map((s, i) => `<a class="tag ${i == 2 ? "r " : ""}t${i + 1}" href="${u(s[
 <h2>Two main forms</h2><div class="versus"><div class="a"><h3>Use of proceeds</h3><p>Green bonds and green loans. The money goes only to eligible green projects.</p><ul><li>Use of proceeds</li><li>Project evaluation and selection</li><li>Management of proceeds</li><li>Reporting</li></ul><p>The four components of the Green Bond Principles.</p></div>
 <div class="b"><h3>Sustainability-linked</h3><p>Loans and bonds for general use. Terms such as the interest margin move with the borrower’s results against sustainability targets agreed in advance.</p></div></div>
 <h2>What lenders and investors usually look for</h2><ul><li>Eligible projects or targets described clearly</li><li>Proceeds tracked separately</li><li>A report at least once a year</li><li>An outside check: the Green Bond Principles recommend an external review, and the loan principles require each sustainability target to be verified independently at least once a year</li></ul>
-<h2>The UAE context</h2><p>The UAE Sustainable Finance Working Group was set up in 2019. Its members include UAE ministries, the Central Bank of the UAE, the Securities and Commodities Authority, the regulators of ADGM and DIFC, and the UAE’s stock exchanges. It has issued principles on climate-related financial risks (November 2023) and on sustainability-related disclosures (June 2024).</p>
+<h2>The UAE context</h2><p>The UAE Sustainable Finance Working Group was set up in 2019. Its members include UAE ministries, the Central Bank of the UAE, the Capital Market Authority (called the Securities and Commodities Authority until 2026), the regulators of ADGM and DIFC, and the UAE’s stock exchanges. Its publications include principles on climate-related financial risks (November 2023) and on sustainability-related disclosures (June 2024).</p>
 <h2>Common questions</h2><div>${faq([
       [
         "What is a green bond?",
